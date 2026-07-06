@@ -1,0 +1,43 @@
+\capitulo{7}{Conclusiones y líneas de trabajo futuras}
+
+En este Trabajo de Fin de Grado se ha desarrollado Chatbot UBU, un asistente académico conectado a Moodle orientado a facilitar la consulta de información académica mediante lenguaje natural. El resultado obtenido es una aplicación de escritorio que permite iniciar sesión en una instancia Moodle compatible, consultar información real procedente de la plataforma y presentar las respuestas de forma clara para el usuario.
+
+El proyecto ha permitido integrar distintas tecnologías dentro de una misma aplicación: una interfaz gráfica desarrollada con PyQt6, comunicación con Moodle mediante servicios web REST, modelos de lenguaje gestionados mediante Ollama, entrada por voz con Whisper, almacenamiento local de conversaciones y generación de un ejecutable instalable en Windows. Esta combinación de elementos ha permitido construir un prototipo funcional que actúa como una capa de consulta conversacional sobre Moodle.
+
+\section{Conclusiones}
+
+Una de las principales conclusiones del proyecto es que el uso de un asistente conversacional puede simplificar el acceso a información académica que normalmente se encuentra repartida en distintas secciones de Moodle. En lugar de navegar manualmente por cursos, tareas, cuestionarios o calendario, el usuario puede formular una pregunta directa y obtener una respuesta resumida.
+
+También se ha comprobado la importancia de separar claramente la obtención de datos y la generación de respuestas. En este proyecto, Moodle actúa como fuente de información académica, mientras que el modelo de lenguaje se utiliza para transformar esa información en una respuesta comprensible. De esta forma, el sistema evita depender únicamente de información almacenada previamente en el historial y puede trabajar con datos actualizados obtenidos desde la plataforma.
+
+Desde el punto de vista técnico, la organización modular del código ha sido fundamental. Separar la interfaz gráfica, el cliente Moodle, el cliente de inteligencia artificial, el servicio de audio, la configuración y la persistencia ha facilitado el mantenimiento del proyecto y la incorporación progresiva de nuevas funcionalidades. Esta estructura también permite que futuras ampliaciones puedan realizarse sobre módulos concretos sin reescribir toda la aplicación.
+
+Otra conclusión relevante es la utilidad de ofrecer distintos modos de inteligencia artificial. El modo local permite ejecutar modelos en el propio equipo, mientras que el modo \textit{cloud} mediante Ollama facilita el uso de modelos más potentes sin almacenar claves privadas dentro de la aplicación. Esta aproximación aporta flexibilidad y mantiene la configuración sensible fuera del código fuente.
+
+La incorporación de entrada por voz también aporta valor al proyecto, ya que permite una interacción más natural con el asistente. El flujo implementado permite grabar, detener manualmente la grabación y revisar la transcripción antes de enviarla. Esto evita que una transcripción incorrecta se envíe automáticamente y ofrece mayor control al usuario.
+
+En cuanto a la interfaz, se han incorporado mejoras orientadas a la usabilidad: panel lateral con asignaturas, historial de conversaciones recientes, desplazamiento automático del chat, preguntas habituales, selector de idioma, indicador de idioma activo, menú de usuario, configuración visual y modo claro u oscuro. Estas mejoras contribuyen a que la aplicación sea más cómoda y cercana a una herramienta final.
+
+Además, la generación del ejecutable y del instalador permite acercar el prototipo a un uso más realista. El usuario final puede instalar la aplicación sin preparar manualmente un entorno de desarrollo, lo que facilita las pruebas y la distribución del sistema.
+
+En conjunto, se considera que el proyecto cumple los objetivos principales planteados: conectar con Moodle, recuperar información académica, permitir consultas en lenguaje natural, integrar inteligencia artificial, incorporar entrada por voz, mantener conversaciones y ofrecer una interfaz gráfica funcional y configurable.
+
+\section{Líneas de trabajo futuras}
+
+Aunque el sistema desarrollado cumple los objetivos principales, existen varias líneas de trabajo futuras que requerirían un desarrollo más amplio y una planificación específica.
+
+En primer lugar, una línea futura importante sería ampliar de forma completa la cobertura funcional sobre Moodle. Esto incluiría no solo nuevas consultas, sino también un estudio detallado de permisos, roles y funciones disponibles en una instancia Moodle institucional. Funcionalidades como calificaciones, mensajes, foros, avisos, retroalimentación de actividades o información del profesorado requerirían analizar los servicios web correspondientes, adaptar la preparación de datos y validar el comportamiento con usuarios reales.
+
+Otra línea de trabajo relevante sería preparar una posible implantación real sobre UBUVirtual. Esta mejora implicaría revisar aspectos de seguridad, protección de datos, tratamiento de credenciales, almacenamiento local, permisos de acceso, condiciones de uso y compatibilidad con la configuración real de la plataforma. También sería necesario coordinar la validación con responsables técnicos y académicos de la universidad.
+
+También se podría desarrollar una gestión avanzada del contexto académico. La versión actual permite seleccionar una asignatura como referencia, pero una evolución más completa podría permitir seleccionar varias asignaturas, cambiar de contexto de forma más inteligente, detectar automáticamente a qué curso se refiere una pregunta y reiniciar o adaptar el contexto cuando el usuario cambia de tema. Esta mejora requeriría rediseñar parte de la lógica de interpretación de consultas y de gestión del historial conversacional.
+
+Desde el punto de vista técnico, una mejora de mayor alcance sería reforzar la robustez de la aplicación mediante ejecución asíncrona, gestión avanzada de hilos y pruebas automatizadas. Esto permitiría evitar bloqueos temporales de la interfaz durante llamadas a Moodle o al modelo de lenguaje, y facilitaría validar de forma continua componentes como el cliente Moodle, la persistencia, la configuración, la transcripción y la generación de respuestas.
+
+Otra línea futura sería realizar una evaluación con usuarios reales. Hasta ahora la validación se ha centrado en pruebas funcionales e incrementales, pero una evaluación formal permitiría medir la utilidad del asistente, la claridad de las respuestas, la facilidad de uso de la interfaz, la calidad de la interacción por voz y los problemas encontrados en escenarios reales de consulta académica.
+
+También sería posible ampliar la portabilidad y distribución del sistema. La versión actual está orientada principalmente a Windows, por lo que una evolución futura podría incluir instaladores y pruebas específicas para macOS y Linux. Esto implicaría revisar dependencias de audio, rutas de almacenamiento, empaquetado, permisos del sistema operativo y compatibilidad de los modelos utilizados.
+
+Por último, una evolución de mayor alcance sería estudiar una arquitectura más avanzada para el uso de inteligencia artificial. Esto podría incluir técnicas de recuperación aumentada, integración con documentos docentes autorizados, mejora del control de alucinaciones, trazabilidad de las fuentes utilizadas en cada respuesta y mecanismos para distinguir de forma más clara entre información obtenida de Moodle e información generada por el modelo.
+
+En conclusión, Chatbot UBU proporciona una base funcional y ampliable para un asistente académico conectado a Moodle. Las líneas futuras propuestas no son simples ajustes menores, sino ampliaciones que requerirían un trabajo de desarrollo, validación y análisis más extenso para acercar la aplicación a un uso institucional real.

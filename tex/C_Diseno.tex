@@ -1,0 +1,161 @@
+\apendice{Diseño}
+
+Este apéndice describe el diseño de Chatbot UBU desde el punto de vista de su arquitectura, sus componentes principales, el flujo de comunicación entre módulos y la organización interna de la aplicación. El objetivo es mostrar cómo se ha estructurado el sistema para facilitar su mantenimiento, permitir la incorporación de nuevas funcionalidades y separar claramente la interfaz, la conexión con Moodle, la inteligencia artificial, el audio y la persistencia local.
+
+El diseño se ha planteado como una aplicación de escritorio externa a Moodle. La aplicación no modifica la plataforma ni instala componentes dentro de ella, sino que se comunica con Moodle mediante servicios web REST. Sobre esta base se ha construido una capa conversacional que permite al usuario realizar consultas en lenguaje natural por texto o voz.
+
+\section{Diseño general de la aplicación}
+
+Chatbot UBU se organiza en varios módulos independientes. Cada módulo agrupa una responsabilidad concreta dentro del sistema. Esta separación permite que los cambios en una parte de la aplicación tengan el menor impacto posible sobre el resto.
+
+La interfaz gráfica se encarga de mostrar la ventana de inicio de sesión, la ventana principal del asistente, el panel lateral de asignaturas, el historial de conversaciones, los controles de voz, la configuración y los mensajes de la conversación. La lógica del asistente se encarga de interpretar la consulta del usuario, decidir si necesita información académica y coordinar la llamada al modelo de lenguaje.
+
+La integración con Moodle se divide en dos niveles. Por un lado, el cliente Moodle centraliza la autenticación y las llamadas REST. Por otro lado, las herramientas Moodle preparan consultas concretas sobre cursos, contenidos, tareas, cuestionarios o eventos. Esta separación evita que la interfaz tenga que conocer directamente las funciones internas de Moodle.
+
+El modelo de lenguaje se utiliza como una capa de interpretación y redacción. La información académica procede de Moodle, mientras que el modelo se encarga de generar una respuesta comprensible para el usuario. Además, la aplicación incluye servicios de audio para la entrada por voz y la reproducción de respuestas.
+
+\section{Arquitectura por componentes}
+
+Como se muestra en la Figura~\ref{fig:diagrama_componentes}, la aplicación se divide en componentes conectados entre sí. La interfaz gráfica actúa como punto de entrada para el usuario y se comunica con el asistente académico, los servicios de audio, la configuración y la persistencia local. El asistente utiliza las herramientas Moodle para obtener datos académicos y el cliente de inteligencia artificial para generar respuestas mediante Ollama.
+
+\imagen{diagrama_componentes}{Diagrama de componentes de Chatbot UBU}{0.85}
+
+La Tabla~\ref{tab:componentes-diseno} resume los componentes principales del sistema y su función dentro de la aplicación.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.8cm} X}
+\toprule
+\textbf{Componente} & \textbf{Responsabilidad principal} \\
+\midrule
+Interfaz gráfica & Gestiona las ventanas, botones, panel lateral, conversación, configuración, selección de asignaturas y controles de audio. \\
+
+Ventana de inicio de sesión & Permite introducir la URL de Moodle, usuario y contraseña para iniciar la autenticación. \\
+
+Ventana principal & Centraliza el uso del asistente, el chat, el historial, la selección de asignaturas, el modo de IA y el acceso a configuración. \\
+
+Asistente académico & Coordina la consulta del usuario, decide qué información necesita, gestiona el contexto y solicita la respuesta al modelo de lenguaje. \\
+
+Herramientas Moodle & Agrupan las operaciones académicas disponibles, como consultar cursos, contenidos, tareas, cuestionarios o eventos. \\
+
+Cliente Moodle & Realiza la autenticación y las llamadas a los servicios web REST de Moodle \cite{moodle_webservices,moodle_webservice_api}. \\
+
+Cliente de IA & Gestiona la comunicación con Ollama en modo local o modo \textit{cloud} \cite{ollama_docs,ollama_api}. \\
+
+Servicio de audio & Captura audio desde el micrófono y coordina la transcripción de voz a texto mediante Whisper \cite{whisper,sounddevice}. \\
+
+Servicio de síntesis de voz & Reproduce mediante audio las respuestas generadas por el asistente. \\
+
+Utilidades y configuración & Gestionan preferencias locales, traducciones, estilos, rutas de recursos y almacenamiento persistente. \\
+
+Archivos JSON & Almacenan historial de conversaciones, preferencias, colores de asignaturas y configuración local \cite{json}. \\
+\bottomrule
+\end{tabularx}
+\caption{Componentes principales del diseño}
+\label{tab:componentes-diseno}
+\end{table}
+
+\section{Diseño de la interfaz gráfica}
+
+La interfaz gráfica se ha desarrollado con PyQt6, utilizando ventanas, paneles, botones, cuadros de texto, menús y zonas con desplazamiento \cite{pyqt6,qt_documentation}. El diseño se ha organizado alrededor de dos ventanas principales: la ventana de inicio de sesión y la ventana principal del asistente.
+
+La ventana de inicio de sesión permite introducir los datos necesarios para conectarse a Moodle. Una vez validadas las credenciales, se abre la ventana principal de Chatbot UBU. Esta ventana contiene la zona de conversación, el panel lateral de asignaturas, el historial de conversaciones recientes, la barra superior de estado, el selector de modo de IA, el indicador del modelo activo, el botón de configuración, el botón de usuario y el botón de acceso al repositorio.
+
+El panel lateral permite consultar las asignaturas disponibles, buscar asignaturas, seleccionar una o varias como contexto de la conversación, quitar filtros y acceder a conversaciones recientes. También se incorporan colores asociados a las asignaturas para facilitar su identificación visual.
+
+La zona central de la interfaz contiene el chat. Los mensajes del usuario y del asistente se muestran mediante burbujas diferenciadas. Las respuestas del asistente pueden incluir un botón de reproducción por voz, de forma que el usuario pueda escuchar el contenido generado. Además, la aplicación desplaza automáticamente la conversación hacia el último mensaje cuando se añade una nueva respuesta.
+
+El diálogo de configuración permite modificar idioma, tema visual, volumen, modo de fecha, fecha personalizada y modelo local de Ollama. El campo del modelo local queda deshabilitado cuando la aplicación se encuentra en modo \textit{cloud}, ya que en ese caso no afecta al modelo utilizado.
+
+\section{Diseño de la integración con Moodle}
+
+La integración con Moodle se basa en servicios web REST. La aplicación solicita un \textit{token} de autenticación y utiliza las funciones habilitadas en la instancia Moodle para consultar información académica. Este diseño permite que Chatbot UBU funcione como una aplicación externa, sin instalar un \textit{plugin} en Moodle ni modificar la plataforma \cite{moodle_webservices,moodle_webservice_api}.
+
+El módulo encargado de la comunicación directa con Moodle es el cliente Moodle. Este componente centraliza la URL base, el servicio configurado, las credenciales del usuario y el \textit{token} obtenido. A partir de estos datos realiza peticiones a Moodle y devuelve la información recibida al resto de la aplicación.
+
+Sobre el cliente Moodle se sitúa el módulo de herramientas Moodle. Este módulo traduce las necesidades del asistente en operaciones concretas. Por ejemplo, cuando el usuario pregunta por tareas, contenidos o eventos, el asistente no llama directamente a Moodle, sino que utiliza las herramientas disponibles. Esto permite mantener separada la lógica conversacional de la lógica de acceso a datos.
+
+Entre las consultas contempladas se encuentran la información del usuario conectado, los cursos disponibles, los contenidos de asignaturas, las tareas, los cuestionarios y los eventos del calendario. Además, el diseño permite añadir nuevas herramientas en el futuro, como calificaciones, mensajes o foros, sin tener que modificar toda la aplicación.
+
+\section{Diseño del asistente académico}
+
+El asistente académico es el componente central de la lógica conversacional. Su función es recibir la pregunta del usuario, analizarla, decidir si necesita información de Moodle y generar una respuesta final.
+
+Cuando la consulta requiere datos académicos, el asistente utiliza las herramientas Moodle para obtener la información correspondiente. Después prepara los datos y los envía al modelo de lenguaje junto con la pregunta del usuario y las instrucciones del sistema. De esta forma, Moodle actúa como fuente de datos y el modelo de lenguaje como capa de redacción.
+
+El asistente también gestiona el contexto de asignaturas. Si el usuario selecciona una o varias asignaturas, las consultas posteriores pueden centrarse en esos cursos. Si no hay asignaturas seleccionadas, las consultas se realizan de forma general sobre los cursos disponibles. Cuando cambia la selección, el contexto conversacional se reinicia para evitar mezclar información de cursos anteriores con los nuevos.
+
+Otra parte relevante del diseño es la gestión de respuestas del modelo. Durante el desarrollo se contempló que el modelo pudiera devolver llamadas a herramientas en formato textual. Para evitar mostrar detalles internos al usuario, el asistente incorpora comprobaciones que permiten interpretar esas llamadas, ejecutar la herramienta adecuada y generar una respuesta final más limpia.
+
+\section{Diseño de la inteligencia artificial}
+
+La comunicación con el modelo de lenguaje se realiza mediante Ollama. Este diseño permite trabajar con modelos locales instalados en el equipo del usuario o con modelos disponibles mediante una máquina vinculada en modo \textit{cloud} \cite{ollama_docs,ollama_api,ollama_authentication}.
+
+El cliente de inteligencia artificial actúa como capa intermedia entre la aplicación y Ollama. Recibe la pregunta preparada por el asistente, el contexto disponible y las instrucciones de comportamiento. Después envía la solicitud al modelo y devuelve la respuesta generada.
+
+El modo local permite ejecutar modelos instalados en el equipo. Para ello, el usuario debe tener el modelo previamente disponible en Ollama. Desde la configuración de la aplicación se puede seleccionar o escribir el nombre del modelo local. Esta opción aporta flexibilidad, ya que permite cambiar de modelo sin modificar el código fuente.
+
+El modo \textit{cloud} mantiene la comunicación con Ollama, pero el acceso al modelo depende de que la máquina esté previamente vinculada. Este enfoque evita almacenar claves privadas dentro de la aplicación y permite mantener la configuración sensible fuera del código.
+
+\section{Diseño de la entrada y salida por voz}
+
+La funcionalidad de voz se ha diseñado como un complemento a la interacción por texto. El usuario puede formular consultas escribiendo o hablando, y también puede escuchar las respuestas generadas por el asistente.
+
+Para la entrada por voz, la aplicación utiliza un servicio de audio encargado de iniciar la grabación, detenerla y generar un archivo temporal. Posteriormente, el audio se transcribe a texto mediante Whisper \cite{whisper}. La transcripción no se envía automáticamente al asistente, sino que se coloca en el campo de entrada para que el usuario pueda revisarla antes de enviarla.
+
+Este diseño reduce el riesgo de enviar consultas incorrectas por errores de transcripción, ruido ambiente o cortes de audio. El usuario conserva siempre el control sobre el texto final que se envía al asistente.
+
+Para la salida por voz, cada respuesta del asistente puede incluir un botón de reproducción. Si el usuario pulsa el botón, el texto de la respuesta se limpia de etiquetas HTML y símbolos innecesarios antes de ser leído en voz alta. Además, la reproducción puede detenerse manualmente desde la propia interfaz.
+
+\section{Diseño de la persistencia local}
+
+La persistencia local se ha resuelto mediante archivos JSON. Este formato resulta adecuado para el proyecto porque permite almacenar información estructurada de forma sencilla y legible \cite{json}.
+
+La aplicación guarda conversaciones, mensajes, idioma seleccionado, tema visual, volumen de audio, configuración de fecha, modelo local configurado, colores de asignaturas y otras preferencias de usuario. Esta información se conserva entre sesiones para que el usuario no tenga que configurar de nuevo la aplicación cada vez que la abre.
+
+El historial de conversaciones se guarda de forma separada por instancia Moodle y por usuario. Para ello se construyen nombres de archivo seguros a partir de la URL de Moodle y del identificador del usuario. Este diseño evita mezclar conversaciones de usuarios diferentes o de plataformas Moodle distintas.
+
+En el ejecutable, la persistencia se guarda en una ruta estable del sistema, como la carpeta de datos de usuario. De esta forma, las conversaciones y preferencias no dependen de la carpeta temporal utilizada por PyInstaller al ejecutar la aplicación empaquetada.
+
+\section{Flujo de una consulta}
+
+El flujo de una consulta se muestra en la Figura~\ref{fig:diagrama_secuencia_consulta}. El usuario escribe una pregunta en la interfaz, la aplicación la muestra en el chat y la envía al asistente académico. El asistente analiza la intención y determina si necesita información de Moodle.
+
+\imagen{diagrama_secuencia_consulta}{Diagrama de secuencia de una consulta en Chatbot UBU}{0.85}
+
+Si la consulta requiere datos académicos, el asistente solicita la información a las herramientas Moodle. Estas utilizan el cliente Moodle para ejecutar la petición REST correspondiente. Moodle devuelve los datos, el cliente los procesa y las herramientas los simplifican antes de entregarlos al asistente.
+
+A continuación, el asistente envía al cliente de IA la pregunta del usuario, el contexto disponible y los datos obtenidos. El cliente de IA se comunica con Ollama y recibe la respuesta generada por el modelo. Finalmente, la respuesta se muestra en el chat y la conversación se guarda localmente en JSON.
+
+Este diseño permite separar tres responsabilidades: obtener datos académicos, generar una respuesta comprensible y presentar el resultado al usuario.
+
+\section{Flujo principal de la aplicación}
+
+La Figura~\ref{fig:diagrama_actividad_flujo_principal} representa el flujo principal de uso de Chatbot UBU. El proceso comienza cuando el usuario abre la aplicación e introduce la URL de Moodle, el usuario y la contraseña. Si la autenticación es correcta, se abre la ventana principal y se cargan los cursos y preferencias locales.
+
+\imagen{diagrama_actividad_flujo_principal}{Diagrama de actividad del flujo principal de Chatbot UBU}{0.72}
+
+Después, el usuario puede seleccionar una o varias asignaturas como contexto o mantener una consulta general. La pregunta puede introducirse por texto o por voz. En el caso de la voz, la aplicación graba el audio, lo transcribe mediante Whisper y muestra la transcripción para revisión.
+
+Una vez enviada la consulta, el asistente analiza la intención y decide si necesita información de Moodle. Si es necesario, consulta Moodle mediante las herramientas internas, limpia los datos obtenidos y los prepara para el modelo. Después se envía la pregunta y el contexto a Ollama, se genera la respuesta y se muestra en el chat.
+
+La respuesta puede guardarse en el historial local y, si el usuario lo desea, reproducirse por voz. El usuario también puede detener la reproducción en cualquier momento.
+
+\section{Diseño de la distribución}
+
+La distribución de la aplicación se ha diseñado para que pueda ejecutarse tanto desde código fuente como desde un ejecutable de Windows. Durante el desarrollo se ejecuta desde Python, mientras que para la versión distribuible se genera un archivo ejecutable mediante PyInstaller \cite{pyinstaller}.
+
+El empaquetado requiere adaptar la localización de recursos como iconos, imágenes, archivos de configuración y rutas de datos. Para ello se utiliza una función auxiliar que permite resolver rutas tanto en modo desarrollo como en modo empaquetado. Esto evita errores al pasar de ejecutar el proyecto desde el entorno de desarrollo a ejecutarlo como aplicación final.
+
+Además del ejecutable, se ha generado un instalador mediante Inno Setup. Este instalador permite copiar los archivos necesarios, crear accesos directos y facilitar la instalación de la aplicación en Windows \cite{inno_setup}.
+
+La aplicación mantiene la configuración sensible fuera del código fuente. Las variables relacionadas con Moodle, Ollama y modelos se gestionan mediante configuración externa. De esta forma, el proyecto resulta más flexible y más fácil de adaptar a diferentes entornos.
+
+\section{Conclusiones del diseño}
+
+El diseño de Chatbot UBU se ha basado en una arquitectura modular y extensible. La separación entre interfaz, asistente, cliente Moodle, herramientas Moodle, cliente de inteligencia artificial, audio, configuración y persistencia ha permitido incorporar nuevas funcionalidades de forma incremental.
+
+La decisión de utilizar Moodle como fuente de datos y el modelo de lenguaje como capa de redacción permite reducir la dependencia del modelo como única fuente de información. Además, la selección múltiple de asignaturas, el historial local, la configuración del modelo local, la entrada por voz y la generación de ejecutable hacen que la aplicación se acerque más a una herramienta completa y utilizable.
+
+En conjunto, el diseño adoptado facilita la evolución futura del sistema. Nuevas consultas a Moodle, nuevos modelos de lenguaje, nuevas opciones de configuración o mejoras de interfaz podrían añadirse modificando módulos concretos sin rehacer toda la aplicación.

@@ -1,0 +1,113 @@
+\apendice{Sostenibilidad y ODS}
+
+Este anexo analiza la relación del proyecto Chatbot UBU con los Objetivos de Desarrollo Sostenible, conocidos como ODS. Aunque el proyecto desarrollado es una aplicación informática de ámbito académico, puede relacionarse con varios objetivos debido a su contribución a la mejora del acceso a la información educativa, la reducción de barreras tecnológicas y la aplicación de soluciones digitales en contextos universitarios \cite{ods}.
+
+\section{Relación general del proyecto con los ODS}
+
+Chatbot UBU es una herramienta diseñada para facilitar el acceso a información académica disponible en Moodle. Su objetivo principal es que el usuario pueda consultar cursos, tareas, cuestionarios, eventos o contenidos mediante una interfaz conversacional, utilizando texto o voz.
+
+Aunque el caso de uso principal se ha validado desde la perspectiva de un usuario estudiante, el planteamiento general de la aplicación puede adaptarse a otros perfiles de Moodle, siempre que los servicios web disponibles y los permisos del usuario lo permitan.
+
+Desde el punto de vista de los ODS, el proyecto se relaciona principalmente con el ODS 4, educación de calidad, y con el ODS 9, industria, innovación e infraestructura \cite{ods4,ods9}. Además, algunas características del sistema, como la interacción por voz, la mejora de la accesibilidad, la configuración de idioma y la reducción de pasos necesarios para localizar información, permiten vincularlo de forma secundaria con el ODS 10, reducción de las desigualdades \cite{ods10}.
+
+\section{ODS 4: Educación de calidad}
+
+El ODS 4 tiene como finalidad garantizar una educación inclusiva, equitativa y de calidad, así como promover oportunidades de aprendizaje durante toda la vida \cite{ods4}. Este objetivo es el más relacionado con el proyecto desarrollado.
+
+La aplicación contribuye a este objetivo porque facilita el acceso a la información académica disponible en Moodle. En lugar de navegar manualmente por distintas secciones de la plataforma, el usuario puede formular preguntas en lenguaje natural y obtener respuestas más directas.
+
+Algunos ejemplos de consultas que favorecen este acceso son:
+
+\begin{itemize}
+    \item consultar los cursos disponibles;
+    \item revisar tareas pendientes;
+    \item obtener información sobre cuestionarios;
+    \item consultar eventos del calendario;
+    \item pedir un resumen de la información de una o varias asignaturas.
+\end{itemize}
+
+De esta forma, el proyecto favorece una experiencia educativa más sencilla y organizada. El asistente no sustituye a Moodle ni al profesorado, sino que actúa como una capa de apoyo para acceder mejor a la información disponible en la plataforma.
+
+Además, la posibilidad de seleccionar una o varias asignaturas como contexto permite que el usuario centre sus consultas en las materias que le interesan en cada momento. Esto puede ayudar a organizar mejor la información académica y a reducir el tiempo necesario para localizar tareas, cuestionarios, contenidos o eventos concretos.
+
+\section{ODS 9: Industria, innovación e infraestructura}
+
+El ODS 9 está relacionado con la construcción de infraestructuras resilientes, la promoción de la innovación y el desarrollo de soluciones tecnológicas \cite{ods9}. Chatbot UBU se vincula con este objetivo porque propone una solución basada en inteligencia artificial, servicios web y procesamiento de lenguaje natural dentro del contexto universitario.
+
+El proyecto integra varias tecnologías actuales:
+
+\begin{itemize}
+    \item conexión con Moodle mediante servicios web REST;
+    \item modelos de lenguaje para interpretar y redactar respuestas;
+    \item reconocimiento de voz;
+    \item reproducción de respuestas mediante audio;
+    \item interfaz gráfica de escritorio;
+    \item almacenamiento local de configuración e historial;
+    \item selección múltiple de asignaturas;
+    \item configuración del modelo local de Ollama;
+    \item empaquetado de la aplicación mediante ejecutable e instalador.
+\end{itemize}
+
+Esta combinación permite crear una herramienta funcional que aprovecha infraestructuras digitales ya existentes, como Moodle, y las complementa con una capa conversacional externa. Por tanto, el proyecto representa una aplicación práctica de innovación tecnológica en el ámbito educativo.
+
+Además, el diseño modular de la aplicación facilita su evolución futura. Nuevas consultas a Moodle, nuevos modelos de lenguaje, mejoras de interfaz o ampliaciones de audio podrían incorporarse modificando módulos concretos, sin rehacer toda la aplicación.
+
+\section{ODS 10: Reducción de las desigualdades}
+
+El ODS 10 busca reducir desigualdades y favorecer una mayor inclusión \cite{ods10}. Aunque este no es el objetivo principal del proyecto, algunas funcionalidades pueden contribuir de forma indirecta a mejorar la accesibilidad.
+
+La posibilidad de interactuar mediante voz puede resultar útil para usuarios que prefieren no escribir o que encuentran más cómodo realizar consultas habladas. Además, la presentación de respuestas en lenguaje natural puede ayudar a comprender mejor la información académica, evitando depender únicamente de la estructura tradicional de Moodle.
+
+También se han incorporado opciones de configuración, como idioma, tema visual y volumen de audio. Estas opciones permiten adaptar la aplicación a distintas preferencias de uso y mejorar la experiencia del usuario.
+
+La selección de idioma permite que la interfaz se adapte a distintos usuarios, mientras que el tema visual claro u oscuro permite ajustar la apariencia de la aplicación según las preferencias o necesidades de cada persona. Aunque estas funciones no sustituyen a una evaluación completa de accesibilidad, sí representan un primer paso hacia una aplicación más adaptable.
+
+\section{Impacto social y tecnológico}
+
+Desde una perspectiva social, Chatbot UBU busca mejorar la relación del usuario con la información académica disponible en Moodle. En muchas ocasiones, los entornos virtuales de aprendizaje contienen gran cantidad de datos repartidos en diferentes apartados. Esto puede provocar que el usuario pierda tiempo buscando información o que no localice fácilmente tareas, cuestionarios o eventos importantes.
+
+El asistente reduce esta dificultad al permitir consultas directas. Una pregunta sencilla puede devolver una respuesta organizada con la información relevante, lo que puede facilitar la planificación académica y el seguimiento de la actividad dentro de la plataforma.
+
+Desde el punto de vista tecnológico, el proyecto muestra cómo se pueden integrar herramientas de inteligencia artificial en aplicaciones educativas reales. La solución no se limita a generar texto, sino que conecta el modelo con información académica obtenida desde Moodle.
+
+Esta integración permite trabajar con información actualizada y evita que el asistente dependa únicamente de datos almacenados en conversaciones anteriores. Por tanto, el sistema combina inteligencia artificial, servicios web y almacenamiento local, ofreciendo una arquitectura ampliable.
+
+\section{Sostenibilidad técnica y económica}
+
+Desde el punto de vista técnico, el proyecto se ha diseñado de forma modular. Esta organización facilita el mantenimiento, la corrección de errores y la incorporación de nuevas funcionalidades. La separación entre interfaz, cliente Moodle, herramientas Moodle, cliente de inteligencia artificial, audio, configuración y persistencia local permite evolucionar el sistema sin modificar toda la aplicación.
+
+Desde el punto de vista económico, el proyecto se ha desarrollado utilizando principalmente herramientas gratuitas o de libre acceso en el contexto académico. Python, Git, GitHub, Visual Studio Code, PyInstaller, Inno Setup, Moodle Sandbox y Ollama han permitido construir un prototipo funcional sin costes directos elevados.
+
+No obstante, una posible implantación institucional requeriría revisar costes asociados al mantenimiento, soporte técnico, licencias, condiciones de uso de modelos de inteligencia artificial y posible infraestructura necesaria para ejecutar modelos locales o en la nube.
+
+\section{Sostenibilidad ambiental}
+
+Aunque Chatbot UBU no es un proyecto centrado directamente en sostenibilidad ambiental, sí conviene considerar el impacto asociado al uso de herramientas digitales e inteligencia artificial. La ejecución de modelos de lenguaje, especialmente en modo \textit{cloud} o con modelos de gran tamaño, puede implicar consumo energético y uso de infraestructura computacional.
+
+En este sentido, el proyecto permite utilizar modelos locales o modelos \textit{cloud}. El modo local puede reducir la dependencia de servicios externos, aunque exige disponer de hardware suficiente. El modo \textit{cloud}, por su parte, facilita el acceso a modelos más potentes, pero depende de infraestructura remota.
+
+Como mejora futura, podría estudiarse el uso de modelos más ligeros para consultas sencillas, la optimización de llamadas al modelo y la reducción de peticiones innecesarias. También podría incorporarse una gestión más eficiente del contexto enviado al modelo, de forma que solo se procese la información realmente necesaria para responder a cada consulta.
+
+\section{Limitaciones respecto a los ODS}
+
+Aunque el proyecto se puede relacionar con varios Objetivos de Desarrollo Sostenible, su alcance es limitado. Se trata de un Trabajo de Fin de Grado centrado en el desarrollo de una aplicación concreta, por lo que su impacto real dependería de su uso, implantación y evolución futura.
+
+Las principales limitaciones son:
+
+\begin{itemize}
+    \item el sistema depende de una instancia Moodle compatible;
+    \item algunas funcionalidades requieren conexión a Internet;
+    \item el uso de modelos locales o \textit{cloud} depende de la configuración de Ollama;
+    \item la aplicación está inicialmente orientada a Windows;
+    \item el impacto en accesibilidad debería validarse con pruebas con usuarios reales;
+    \item el uso de modelos de lenguaje puede implicar consumo computacional y energético;
+    \item una implantación real requeriría revisar protección de datos, permisos y seguridad.
+\end{itemize}
+
+\section{Conclusión}
+
+El proyecto Chatbot UBU se relaciona principalmente con el ODS 4, educación de calidad, al facilitar el acceso a información académica mediante una interfaz conversacional \cite{ods4}. También guarda relación con el ODS 9, industria, innovación e infraestructura, por la integración de inteligencia artificial, servicios web, tecnologías de voz y empaquetado de una aplicación educativa \cite{ods9}.
+
+De forma secundaria, el proyecto puede vincularse con el ODS 10, reducción de las desigualdades, por sus posibilidades de mejora de accesibilidad mediante voz, configuración visual e idioma \cite{ods10}.
+
+En conjunto, la aplicación representa una solución tecnológica orientada a mejorar la experiencia del usuario en Moodle. Aunque su impacto real dependería de una posible implantación y evaluación con usuarios, el proyecto ofrece una base ampliable para futuras mejoras educativas, técnicas y de accesibilidad.

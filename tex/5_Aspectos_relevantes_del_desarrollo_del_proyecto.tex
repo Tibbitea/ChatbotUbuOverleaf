@@ -1,0 +1,119 @@
+\capitulo{5}{Aspectos relevantes del desarrollo del proyecto}
+
+Este capítulo recoge los aspectos más relevantes del desarrollo de Chatbot UBU. A diferencia de los anexos, que describen requisitos, diseño o uso de la aplicación de forma más estructurada, aquí se explican las principales decisiones tomadas durante el proyecto, las dificultades encontradas y la evolución seguida hasta llegar a la versión final.
+
+El objetivo de este capítulo no es describir únicamente las pantallas de la aplicación, sino justificar las decisiones técnicas que resultaron importantes para construir el sistema. Por ello, se explican aspectos como el cambio tecnológico respecto al punto de partida, la integración con Moodle mediante API REST, la separación entre Moodle y el modelo de lenguaje, la evolución de la interfaz, la incorporación de voz, la gestión del contexto de asignaturas, la persistencia local y la generación del ejecutable.
+
+\section{Punto de partida y evolución del proyecto}
+
+El proyecto no partía completamente desde cero, sino de una línea previa relacionada con asistentes y herramientas de apoyo para Moodle. En trabajos anteriores se había explorado la idea de facilitar el acceso a información académica mediante asistentes o aplicaciones conectadas a servicios de Moodle, como ocurre en proyectos relacionados con asistentes de voz o herramientas de consulta de funciones web de Moodle \cite{ubu_voice_assistant,ubumonitor_wsfunctions}.
+
+Sin embargo, el enfoque de Chatbot UBU se orientó hacia una aplicación de escritorio independiente, conectada a Moodle mediante API REST y apoyada en modelos de lenguaje de gran tamaño. Ese punto de partida permitió identificar el problema principal: Moodle contiene mucha información útil para el estudiante, pero acceder a ella puede requerir navegar por diferentes cursos, secciones, actividades y recursos.
+
+Un asistente conversacional puede ayudar a reducir esa navegación, pero para que sea realmente útil no basta con generar texto. Es necesario conectarse a Moodle, obtener información real, preparar esos datos y presentarlos de forma comprensible.
+
+A partir de este contexto, el proyecto evolucionó desde una idea inicial de asistente académico hacia una aplicación modular. Esta evolución supuso un cambio tecnológico importante, ya que el sistema pasó a organizarse alrededor de una interfaz de escritorio en Python, una integración con Moodle mediante servicios web REST, un cliente de inteligencia artificial basado en Ollama y servicios auxiliares para voz, persistencia, configuración y empaquetado \cite{python312,moodle_webservices,ollama_docs}.
+
+\section{Decisión de desarrollar una aplicación externa}
+
+Una de las decisiones más importantes fue desarrollar una aplicación externa en lugar de un \textit{plugin} integrado dentro de Moodle. Esta decisión estuvo condicionada por el alcance del Trabajo de Fin de Grado y por las limitaciones prácticas de una plataforma institucional.
+
+En una plataforma como UBUVirtual, la instalación de \textit{plugins} no depende del usuario ni del desarrollador del proyecto, sino de los administradores de la plataforma. Por tanto, desarrollar un \textit{plugin} habría limitado las posibilidades de prueba y despliegue dentro del alcance del trabajo.
+
+En cambio, una aplicación externa permite realizar pruebas sin modificar la instalación de Moodle, siempre que la instancia tenga habilitados los servicios web necesarios \cite{moodle_webservices,moodle_webservice_api}. Además, el planteamiento del proyecto requería construir una aplicación con interfaz propia, configuración local, historial de conversaciones, entrada por voz, reproducción de respuestas, selección de asignaturas y cambio entre modos de inteligencia artificial.
+
+Una aplicación de escritorio permitía controlar todos estos elementos sin depender de la estructura visual de Moodle. Esta decisión también tiene implicaciones técnicas. La aplicación no altera datos en Moodle ni necesita permisos de administración sobre la plataforma. Su funcionamiento se basa en iniciar sesión con un usuario válido, obtener un \textit{token} de acceso y consultar información mediante las funciones habilitadas en los servicios web de Moodle \cite{moodle_webservices}.
+
+\section{Separación entre Moodle y el modelo de lenguaje}
+
+Una cuestión fundamental durante el desarrollo fue separar claramente la fuente de datos de la generación de respuestas. Moodle actúa como fuente de información académica, mientras que el modelo de lenguaje se utiliza como capa de interpretación y redacción.
+
+Esta separación evita tratar al modelo de lenguaje como si fuera una base de datos. Cuando el usuario pregunta por cursos, tareas, contenidos, cuestionarios o eventos, la aplicación consulta Moodle mediante servicios web. Después, los datos obtenidos se limpian, se simplifican y se envían al modelo para que genere una respuesta clara en lenguaje natural.
+
+Esta decisión fue importante porque reduce el riesgo de respuestas inventadas. El modelo puede ayudar a redactar mejor, resumir o estructurar la información, pero la información académica debe proceder de Moodle siempre que la consulta lo requiera.
+
+Este enfoque es coherente con otros trabajos que integran asistentes conversacionales con fuentes de información académica, donde el modelo se utiliza para mejorar la interacción, pero no como única fuente de conocimiento \cite{barkplug,ai_teaching_learning_moodle,unimib_assistant}.
+
+\section{Arquitectura modular}
+
+Durante las primeras fases del desarrollo, el objetivo principal era comprobar si la idea era viable. Sin embargo, a medida que se añadieron nuevas funcionalidades, se hizo necesario reorganizar el código para evitar que la interfaz, la conexión con Moodle, la inteligencia artificial y el audio quedaran mezclados.
+
+La aplicación terminó dividiéndose en módulos diferenciados: interfaz gráfica, cliente Moodle, herramientas Moodle, asistente académico, cliente de inteligencia artificial, servicio de audio, configuración, estilos y utilidades auxiliares. Esta separación redujo el acoplamiento entre componentes y facilitó la evolución del proyecto.
+
+La arquitectura modular permitió incorporar nuevas funcionalidades sin reescribir toda la aplicación. Por ejemplo, la entrada por voz pudo desarrollarse en un servicio independiente; el cambio entre modo local y modo \textit{cloud} pudo aislarse en el cliente de IA; y la selección múltiple de asignaturas se incorporó adaptando principalmente la interfaz, el asistente y las herramientas de Moodle.
+
+Una estructura simplificada del proyecto es la siguiente:
+
+\begin{verbatim}
+TFG/
+|-- main.py
+|-- config.py
+|-- assistant.py
+|-- requirements.txt
+|-- assets/
+|-- gui/
+|-- moodle/
+|-- tools/
+|-- llm/
+|-- audio/
+|-- utils/
+|-- data/
+\end{verbatim}
+
+Esta estructura facilita localizar cada responsabilidad dentro del proyecto. La carpeta \texttt{gui/} agrupa la interfaz gráfica; \texttt{moodle/} centraliza la comunicación con Moodle; \texttt{tools/} contiene las herramientas académicas que utiliza el asistente; \texttt{llm/} gestiona la comunicación con Ollama; \texttt{audio/} concentra la grabación, transcripción y reproducción de voz; y \texttt{utils/} contiene utilidades, traducciones y preferencias.
+
+\section{Integración con Moodle mediante servicios web}
+
+La integración con Moodle fue una de las partes más importantes del desarrollo. La aplicación debía iniciar sesión, obtener un \textit{token} y utilizar funciones de los servicios web REST para consultar información académica. Durante el desarrollo se utilizó el servicio \texttt{moodle\_mobile\_app}, ya que permite acceder a funciones habituales de Moodle empleadas también por la aplicación móvil oficial \cite{moodle_app,moodle_webservices}.
+
+Entre las funciones utilizadas se encuentran llamadas para obtener información del usuario conectado, consultar cursos, recuperar contenidos de asignaturas, obtener tareas, consultar cuestionarios y acceder a eventos del calendario. Estas funciones permitieron que el asistente respondiera con datos procedentes de Moodle y no únicamente con información generada por el modelo de lenguaje.
+
+Una dificultad de esta integración fue adaptar los datos recibidos. Las respuestas de Moodle pueden contener estructuras amplias, campos técnicos o información que no resulta necesaria para el usuario final. Por ello, antes de enviar los datos al modelo, la aplicación los simplifica y conserva únicamente la información relevante para responder a la consulta.
+
+\section{Gestión del contexto de asignaturas}
+
+Otra parte relevante del desarrollo fue la gestión del contexto de asignaturas. En las primeras versiones, el asistente trabajaba de forma más general con los cursos disponibles del usuario. Posteriormente se incorporó la posibilidad de seleccionar una asignatura activa y, en la fase final, se amplió esta funcionalidad para permitir la selección múltiple de asignaturas.
+
+Esta mejora permite que el usuario pueda centrar sus preguntas en una o varias materias concretas. Por ejemplo, si selecciona determinadas asignaturas, las consultas sobre tareas, contenidos, cuestionarios o fechas pueden interpretarse dentro de ese contexto. Si no hay ninguna asignatura seleccionada, el asistente trabaja de forma general sobre los cursos disponibles.
+
+Cuando cambia la selección de asignaturas, la aplicación actualiza el contexto interno y evita reutilizar información anterior que pueda pertenecer a otra materia. Esta decisión ayuda a reducir respuestas confusas cuando el usuario cambia de una asignatura a otra.
+
+\section{Entrada por voz y reproducción de respuestas}
+
+La incorporación de voz añadió una forma de interacción más natural. El usuario puede formular una consulta hablando, detener manualmente la grabación y revisar la transcripción antes de enviarla. Esta decisión fue importante porque evita enviar automáticamente una pregunta mal transcrita.
+
+La transcripción se realiza mediante Whisper, mientras que la captura del audio se gestiona desde Python mediante las librerías utilizadas para grabación \cite{whisper,sounddevice}. La voz se integró como un complemento de la entrada por texto, no como un sustituto. De esta forma, el usuario puede escribir, hablar o corregir el texto transcrito antes de enviarlo.
+
+También se incorporó la reproducción de respuestas mediante audio. Cada respuesta del asistente puede incluir un botón de altavoz para escuchar el contenido. Además, si la lectura está activa, el usuario puede detenerla desde la propia interfaz. Esta mejora aporta comodidad y refuerza el carácter de asistente de la aplicación.
+
+\section{Persistencia local e historial de conversaciones}
+
+La persistencia local se resolvió mediante archivos JSON. Este formato permite guardar información estructurada de forma sencilla y legible desde Python \cite{json,python312}.
+
+La aplicación guarda conversaciones, preferencias de usuario, idioma, tema visual, volumen, configuración de fecha, colores asociados a asignaturas y modelo local configurado. Esta información permite conservar el estado de la aplicación entre sesiones y mejorar la experiencia de uso.
+
+El historial se almacena de forma diferenciada por usuario e instancia Moodle para evitar mezclar conversaciones de cuentas distintas. No obstante, el historial no sustituye a Moodle como fuente de información académica. Cuando el usuario realiza una consulta que requiere datos actualizados, la aplicación vuelve a consultar Moodle mediante servicios web.
+
+\section{Modo local, modo cloud e indicador del modelo activo}
+
+La aplicación permite cambiar entre modo local y modo \textit{cloud} mediante Ollama. En modo local, el modelo se ejecuta en el equipo del usuario y debe estar previamente instalado. En modo \textit{cloud}, la aplicación sigue comunicándose con Ollama desde la máquina local, pero el acceso al modelo depende de que la máquina esté vinculada \cite{ollama_docs,ollama_api,ollama_authentication}.
+
+Durante la fase final se incorporó la posibilidad de configurar el modelo local desde la propia interfaz. El usuario puede seleccionar o escribir el nombre del modelo local, siempre que el modo activo sea local. Si la aplicación está en modo \textit{cloud}, el campo aparece deshabilitado para evitar confusión.
+
+También se añadió un indicador del modelo activo en la cabecera de la aplicación. Esta mejora permite saber en todo momento qué modo y qué modelo se están utilizando para generar las respuestas.
+
+\section{Generación del ejecutable e instalador}
+
+Una vez implementadas las funcionalidades principales, se preparó la aplicación para su distribución en Windows. Para ello se generó un ejecutable mediante PyInstaller y posteriormente un instalador con Inno Setup \cite{pyinstaller,inno_setup}.
+
+Este proceso obligó a revisar la gestión de rutas, iconos, recursos y archivos de configuración. En desarrollo, los recursos se cargan desde la estructura normal del proyecto, pero en una aplicación empaquetada las rutas pueden cambiar. Por este motivo se añadieron funciones auxiliares para resolver rutas tanto en modo desarrollo como en modo ejecutable.
+
+La generación del instalador permite que un usuario final pueda instalar la aplicación sin clonar el repositorio ni ejecutar comandos de Python. Esto acerca el prototipo a una forma de uso más realista y facilita su prueba fuera del entorno de desarrollo.
+
+\section{Conclusión}
+
+El desarrollo de Chatbot UBU ha consistido en una evolución progresiva desde una idea inicial de asistente para Moodle hacia una aplicación de escritorio modular, conectada a datos académicos reales y apoyada en modelos de lenguaje.
+
+Las decisiones más importantes fueron desarrollar una aplicación externa, separar Moodle del modelo de lenguaje, organizar el código en módulos, incorporar voz, gestionar el contexto de asignaturas, guardar información local y preparar la aplicación para su distribución.
+
+Estas decisiones permitieron construir una herramienta funcional, ampliable y alineada con el objetivo principal del proyecto: facilitar la consulta de información académica de Moodle mediante una interacción más natural por texto o voz.

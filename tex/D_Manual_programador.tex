@@ -1,0 +1,488 @@
+\apendice{Documentación técnica de programación}
+
+Este anexo describe cómo preparar el entorno de desarrollo, configurar, ejecutar, modificar y empaquetar Chatbot UBU desde el código fuente. El objetivo es que otro desarrollador, el tutor del proyecto o una persona encargada de continuar el trabajo pueda poner en marcha la aplicación de forma sencilla.
+
+La instalación mediante el instalador de Windows se explica en la \textit{Documentación de usuario}, ya que está orientada a usuarios finales que no necesitan trabajar directamente con el código fuente.
+
+\section{Entorno de desarrollo}
+
+El proyecto se ha desarrollado y probado utilizando Python 3.12.6. Esta versión se ha empleado para ejecutar el código fuente, instalar las dependencias y generar el ejecutable de la aplicación \cite{python312}.
+
+Para comprobar la versión instalada en el equipo se puede ejecutar el siguiente comando en una terminal:
+
+\begin{verbatim}
+python --version
+\end{verbatim}
+
+La salida esperada es similar a:
+
+\begin{verbatim}
+Python 3.12.6
+\end{verbatim}
+
+Además de Python, para trabajar con el proyecto desde código fuente se recomienda disponer de:
+
+\begin{itemize}
+    \item Visual Studio Code u otro editor de código;
+    \item Git, para clonar el repositorio y gestionar versiones;
+    \item conexión a Internet;
+    \item credenciales válidas de Moodle;
+    \item acceso a una instancia Moodle compatible;
+    \item Ollama instalado, si se desea utilizar el modo local o el modo \textit{cloud};
+    \item micrófono, si se desea probar la entrada por voz;
+    \item Inno Setup, si se desea generar el instalador de Windows.
+\end{itemize}
+
+Durante el desarrollo se ha utilizado Moodle Sandbox como entorno de pruebas. Para utilizar otra instancia Moodle, esta debe tener habilitados los servicios web necesarios \cite{moodle_webservices,moodle_webservice_api}.
+
+\section{Herramientas recomendadas}
+
+Para trabajar con el proyecto se recomienda utilizar las siguientes herramientas:
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4cm} X}
+\toprule
+\textbf{Herramienta} & \textbf{Uso dentro del proyecto} \\
+\midrule
+Python 3.12.6 & Ejecución de la aplicación, instalación de dependencias y generación del ejecutable. \\
+Visual Studio Code & Edición del código fuente, ejecución desde terminal integrada y revisión de archivos del proyecto \cite{vscode}. \\
+Git & Control de versiones local \cite{git_docs}. \\
+GitHub & Repositorio remoto, gestión de \textit{issues}, seguimiento de cambios y publicación de versiones \cite{github_docs}. \\
+Ollama & Ejecución de modelos de lenguaje en modo local o modo \textit{cloud} \cite{ollama_docs}. \\
+PyInstaller & Generación del ejecutable de Windows a partir del código fuente \cite{pyinstaller}. \\
+Inno Setup & Creación del instalador de Windows \cite{inno_setup}. \\
+\bottomrule
+\end{tabularx}
+\caption{Herramientas recomendadas para desarrollo}
+\label{tab:herramientas-desarrollo}
+\end{table}
+
+En Visual Studio Code se recomienda instalar extensiones relacionadas con Python, como soporte de Python, resaltado de sintaxis, depuración y gestión de entornos virtuales. Estas extensiones facilitan la ejecución del proyecto y la revisión del código.
+
+\section{Carga del proyecto en Visual Studio Code}
+
+Para abrir el proyecto en Visual Studio Code se puede seguir el siguiente procedimiento:
+
+\begin{enumerate}
+    \item Clonar el repositorio desde GitHub o descargar el código fuente.
+    \item Abrir Visual Studio Code.
+    \item Seleccionar la opción \textit{File} y después \textit{Open Folder}.
+    \item Escoger la carpeta raíz del proyecto.
+    \item Abrir una terminal integrada desde \textit{Terminal} y \textit{New Terminal}.
+    \item Crear y activar el entorno virtual.
+    \item Instalar las dependencias desde el archivo \texttt{requirements.txt}.
+    \item Crear el archivo \texttt{.env} a partir de \texttt{.env.example}.
+    \item Ejecutar la aplicación con \texttt{python main.py}.
+\end{enumerate}
+
+Es importante abrir la carpeta raíz del proyecto y no una subcarpeta, ya que las rutas relativas de recursos, configuración y módulos dependen de la estructura general del repositorio.
+
+\section{Estructura general del proyecto}
+
+El proyecto está organizado en varias carpetas para separar la interfaz gráfica, la lógica de conexión con Moodle, las herramientas académicas, la comunicación con el modelo de inteligencia artificial, los servicios de audio y las utilidades auxiliares.
+
+Una estructura simplificada del proyecto es la siguiente:
+
+\begin{verbatim}
+ChatBotUbuMoodle/
+|-- main.py
+|-- config.py
+|-- assistant.py
+|-- requirements.txt
+|-- .env.example
+|-- README.md
+|-- assets/
+|-- gui/
+|-- moodle/
+|-- tools/
+|-- llm/
+|-- audio/
+|-- utils/
+|-- data/
+\end{verbatim}
+
+De forma general:
+
+\begin{itemize}
+    \item \texttt{main.py}: punto de entrada principal de la aplicación.
+    \item \texttt{config.py}: carga de configuración desde el archivo \texttt{.env}.
+    \item \texttt{assistant.py}: coordinación de consultas, contexto, herramientas Moodle y modelo de lenguaje.
+    \item \texttt{gui/}: contiene la interfaz gráfica desarrollada con PyQt6, diálogos, estilos y componentes visuales.
+    \item \texttt{moodle/}: contiene el cliente de conexión con Moodle y las funciones relacionadas con los servicios web.
+    \item \texttt{tools/}: contiene las herramientas de consulta a Moodle utilizadas por el asistente académico.
+    \item \texttt{llm/}: contiene el cliente encargado de comunicarse con Ollama.
+    \item \texttt{audio/}: contiene la grabación, transcripción y reproducción de audio.
+    \item \texttt{utils/}: contiene funciones auxiliares, traducciones, preferencias de usuario y configuración.
+    \item \texttt{assets/}: contiene recursos gráficos, iconos e imágenes de la aplicación.
+    \item \texttt{data/}: almacena datos locales generados durante el uso, como conversaciones o preferencias.
+\end{itemize}
+
+La carpeta \texttt{tools/} se incorporó para separar las funciones de consulta académica del resto del código. De esta forma, la lógica del asistente no queda mezclada con las llamadas concretas a Moodle, facilitando la ampliación futura de nuevas consultas.
+
+\section{Ejecución desde código fuente}
+
+La ejecución desde código fuente está pensada para desarrolladores que quieran modificar o continuar el proyecto. En este caso es necesario preparar un entorno de Python.
+
+Primero se debe clonar el repositorio:
+
+\begin{verbatim}
+git clone URL_DEL_REPOSITORIO
+cd NOMBRE_DEL_REPOSITORIO
+\end{verbatim}
+
+Después se crea un entorno virtual:
+
+\begin{verbatim}
+python -m venv .venv
+\end{verbatim}
+
+A continuación, se activa el entorno virtual. En Windows se puede hacer con:
+
+\begin{verbatim}
+.venv\Scripts\activate
+\end{verbatim}
+
+En sistemas macOS o Linux, la activación sería similar a:
+
+\begin{verbatim}
+source .venv/bin/activate
+\end{verbatim}
+
+Con el entorno activado, se instalan las dependencias del proyecto:
+
+\begin{verbatim}
+pip install -r requirements.txt
+\end{verbatim}
+
+Después se crea el archivo \texttt{.env} en la raíz del proyecto. Puede copiarse a partir de la plantilla \texttt{.env.example}:
+
+\begin{verbatim}
+copy .env.example .env
+\end{verbatim}
+
+En macOS o Linux se podría utilizar:
+
+\begin{verbatim}
+cp .env.example .env
+\end{verbatim}
+
+Finalmente, se ejecuta la aplicación:
+
+\begin{verbatim}
+python main.py
+\end{verbatim}
+
+Al iniciar, se mostrará la ventana de inicio de sesión en Moodle. Si las credenciales son correctas, se abrirá la ventana principal del asistente.
+
+\section{Dependencias principales}
+
+Las dependencias del proyecto se instalan desde el archivo \texttt{requirements.txt}. Este archivo permite preparar el entorno de forma reproducible.
+
+Entre las dependencias principales se encuentran:
+
+\begin{itemize}
+    \item \textbf{PyQt6}: desarrollo de la interfaz gráfica \cite{pyqt6}.
+    \item \textbf{requests}: realización de peticiones HTTP a Moodle y Ollama \cite{requests}.
+    \item \textbf{python-dotenv}: carga de variables de entorno desde el archivo \texttt{.env} \cite{python_dotenv}.
+    \item \textbf{Whisper o librerías relacionadas}: transcripción de voz a texto \cite{whisper}.
+    \item \textbf{sounddevice}: grabación de audio desde el micrófono \cite{sounddevice}.
+    \item \textbf{servicio TTS}: reproducción de respuestas mediante voz desde la interfaz.
+    \item \textbf{PyInstaller}: generación del ejecutable \cite{pyinstaller}.
+\end{itemize}
+
+Si aparece algún error durante la instalación de dependencias, se recomienda comprobar que el entorno virtual está activado, que la versión de Python es compatible y que el comando se está ejecutando desde la raíz del proyecto.
+
+\section{Configuración del archivo .env}
+
+El archivo \texttt{.env} contiene la configuración principal de la aplicación. Un ejemplo de configuración es el siguiente:
+
+\begin{verbatim}
+MOODLE_BASE_URL=https://sandbox.moodledemo.net
+MOODLE_SERVICE=moodle_mobile_app
+
+LOCAL_AI_HOST=http://localhost:11434
+LOCAL_AI_MODEL=llama3.2
+
+CLOUD_AI_HOST=http://localhost:11434
+CLOUD_AI_MODEL=gemma4:31b-cloud
+
+WHISPER_MODEL=small
+WHISPER_SAMPLE_RATE=16000
+\end{verbatim}
+
+Esta configuración permite definir:
+
+\begin{itemize}
+    \item la URL base de Moodle;
+    \item el servicio web de Moodle utilizado;
+    \item el servidor y modelo de inteligencia artificial en modo local;
+    \item el servidor y modelo de inteligencia artificial en modo \textit{cloud};
+    \item el modelo de Whisper utilizado para el reconocimiento de voz;
+    \item la frecuencia de muestreo del audio.
+\end{itemize}
+
+No se incluye ninguna clave privada dentro del archivo \texttt{.env}. El modo \textit{cloud} se utiliza mediante Ollama instalado localmente y vinculado a la máquina \cite{ollama_authentication}.
+
+Aunque el archivo \texttt{.env} define un modelo local por defecto, la aplicación también permite modificar el modelo local desde la interfaz de configuración. Esta opción permite probar distintos modelos instalados en Ollama sin modificar manualmente el archivo de configuración ni el código fuente.
+
+\section{Configuración de Moodle}
+
+Para que la aplicación pueda conectarse a Moodle, la instancia utilizada debe tener habilitados los servicios web necesarios. Durante el desarrollo se ha utilizado el servicio:
+
+\begin{verbatim}
+moodle_mobile_app
+\end{verbatim}
+
+Este servicio permite utilizar funciones habituales de Moodle empleadas también por la aplicación móvil oficial \cite{moodle_app}.
+
+Algunas de las funciones utilizadas son:
+
+\begin{itemize}
+    \item \verb|core_webservice_get_site_info|, para obtener información general del sitio y del usuario autenticado;
+    \item \verb|core_course_get_courses|, para obtener información de cursos;
+    \item \verb|core_course_get_contents|, para consultar contenidos de una asignatura;
+    \item \verb|mod_assign_get_assignments|, para obtener tareas;
+    \item \verb|mod_quiz_get_quizzes_by_courses|, para obtener cuestionarios;
+    \item \verb|core_calendar_get_calendar_events|, para obtener eventos del calendario.
+\end{itemize}
+
+Para utilizar otra instancia Moodle, esta debe permitir el acceso mediante servicios web y tener habilitadas las funciones necesarias. Además, el usuario debe disponer de credenciales válidas y de permisos suficientes para acceder a la información correspondiente.
+
+\section{Uso de Ollama en modo local}
+
+Para utilizar el modo local es necesario tener Ollama instalado y el modelo local descargado. Por ejemplo:
+
+\begin{verbatim}
+ollama pull llama3.2
+\end{verbatim}
+
+Después se puede comprobar el funcionamiento con:
+
+\begin{verbatim}
+ollama run llama3.2
+\end{verbatim}
+
+Si el modelo responde correctamente desde la terminal, la aplicación podrá utilizarlo en modo local. El modelo local por defecto puede configurarse en el archivo \texttt{.env} mediante las variables \texttt{LOCAL\_AI\_HOST} y \texttt{LOCAL\_AI\_MODEL}.
+
+Además, desde la propia aplicación se puede seleccionar o escribir el nombre del modelo local en el panel de configuración. Esta opción solo se habilita cuando el modo de inteligencia artificial activo es el modo local. Si la aplicación está en modo \textit{cloud}, el campo del modelo local aparece deshabilitado para evitar confusión.
+
+El modelo escrito por el usuario debe estar instalado previamente en Ollama. Si se introduce un modelo que no existe en la máquina local, Ollama no podrá ejecutarlo y la aplicación mostrará un error al intentar utilizarlo.
+
+\section{Uso de Ollama Cloud sin API key}
+
+Una mejora incorporada al proyecto es el uso de modelos \textit{cloud} de Ollama sin almacenar una \textit{API key} dentro de la aplicación ni dentro del archivo \texttt{.env}.
+
+La aplicación no llama directamente a un servicio externo con una clave. En su lugar, se conecta a Ollama local mediante:
+
+\begin{verbatim}
+http://localhost:11434
+\end{verbatim}
+
+Ollama se encarga de gestionar el acceso al modelo \textit{cloud} siempre que la máquina esté previamente vinculada.
+
+Para vincular la máquina, se debe ejecutar una vez:
+
+\begin{verbatim}
+ollama signin
+\end{verbatim}
+
+Después se puede comprobar el modelo \textit{cloud} con:
+
+\begin{verbatim}
+ollama run gemma4:31b-cloud
+\end{verbatim}
+
+Si este comando funciona correctamente, la aplicación podrá utilizar el modo \textit{cloud} sin que el usuario tenga que crear una clave de API ni escribirla en ningún archivo.
+
+\section{Modelo activo e indicador en la interfaz}
+
+La aplicación muestra en la barra superior el modo de inteligencia artificial y el modelo que se está utilizando. Este indicador permite saber si la respuesta se generará mediante el modelo local configurado o mediante el modelo \textit{cloud} definido en la configuración.
+
+Desde el punto de vista técnico, el cambio de modo crea un nuevo cliente de inteligencia artificial con los valores correspondientes de host y modelo. Al cambiar al modo local, se utiliza el modelo definido por el usuario en configuración o, en su defecto, el valor indicado en \texttt{LOCAL\_AI\_MODEL}. Al cambiar al modo \textit{cloud}, se utiliza el modelo definido en \texttt{CLOUD\_AI\_MODEL}.
+
+Esta separación facilita modificar el modelo activo sin alterar el resto de la interfaz ni la lógica general del asistente.
+
+\section{Almacenamiento local de conversaciones y configuración}
+
+La aplicación almacena información local en archivos JSON. Este almacenamiento permite conservar conversaciones, preferencias de usuario y opciones de configuración entre distintas sesiones de uso \cite{json}.
+
+En desarrollo, algunos archivos pueden guardarse en la carpeta \texttt{data/}. En la versión empaquetada como ejecutable, los datos deben almacenarse en una ruta persistente del usuario para evitar que se pierdan al ejecutar la aplicación desde una carpeta temporal.
+
+En Windows se utiliza una ruta asociada a \texttt{AppData}, de forma que las conversaciones y preferencias puedan conservarse entre ejecuciones.
+
+Entre la información que puede almacenarse localmente se encuentra:
+
+\begin{itemize}
+    \item historial de conversaciones;
+    \item idioma seleccionado;
+    \item tema visual;
+    \item volumen de audio;
+    \item modo de fecha;
+    \item fecha personalizada;
+    \item colores asociados a asignaturas;
+    \item modelo local configurado;
+    \item preferencias de configuración.
+\end{itemize}
+
+Aunque se conserva el historial de conversación para mejorar la experiencia de uso, las consultas académicas no se responden únicamente a partir de información almacenada previamente. Cuando el usuario solicita datos de Moodle, la aplicación obtiene la información actualizada mediante los servicios web disponibles.
+
+\section{Generación del ejecutable}
+
+Para facilitar la distribución de la aplicación, se puede generar un ejecutable de Windows a partir del código fuente. Durante el desarrollo se ha utilizado PyInstaller \cite{pyinstaller}.
+
+Antes de generar el ejecutable, se recomienda comprobar que la aplicación funciona correctamente desde código fuente:
+
+\begin{verbatim}
+python main.py
+\end{verbatim}
+
+Después, con el entorno virtual activado, se puede instalar PyInstaller si no está disponible:
+
+\begin{verbatim}
+pip install pyinstaller
+\end{verbatim}
+
+Un ejemplo de comando para generar el ejecutable es:
+
+\begin{verbatim}
+pyinstaller --noconfirm --windowed --name UBU-Moodle-Assistant main.py
+\end{verbatim}
+
+Si se desea incluir un icono personalizado, puede utilizarse una opción similar a:
+
+\begin{verbatim}
+pyinstaller --noconfirm --windowed --name UBU-Moodle-Assistant \
+--icon assets/app_icon.ico main.py
+\end{verbatim}
+
+El ejecutable generado queda almacenado dentro de la carpeta \texttt{dist/}. Este archivo permite abrir la aplicación sin ejecutar manualmente \texttt{python main.py}.
+
+Durante el empaquetado se deben tener en cuenta las rutas de recursos. En desarrollo, los archivos se cargan desde la estructura normal del proyecto; en el ejecutable, PyInstaller puede utilizar una carpeta temporal interna. Por este motivo, el código incluye funciones auxiliares para localizar recursos tanto en desarrollo como en versión empaquetada.
+
+\section{Generación del instalador}
+
+Una vez generado el ejecutable, se puede crear un instalador de Windows mediante Inno Setup. El instalador permite distribuir la aplicación de forma más cómoda para usuarios finales \cite{inno_setup}.
+
+El instalador generado puede denominarse, por ejemplo:
+
+\begin{verbatim}
+UBU-Moodle-Assistant-Setup.exe
+\end{verbatim}
+
+Desde el punto de vista del desarrollador, Inno Setup se utiliza para:
+
+\begin{itemize}
+    \item copiar el ejecutable en la carpeta de instalación;
+    \item incluir los archivos necesarios para ejecutar la aplicación;
+    \item crear el archivo de configuración \texttt{.env} a partir de \texttt{.env.example};
+    \item crear accesos directos;
+    \item permitir abrir la aplicación al finalizar la instalación.
+\end{itemize}
+
+El procedimiento general es el siguiente:
+
+\begin{enumerate}
+    \item Generar el ejecutable con PyInstaller.
+    \item Comprobar que el ejecutable funciona correctamente desde la carpeta \texttt{dist/}.
+    \item Abrir el archivo de script de Inno Setup, si existe en el proyecto.
+    \item Revisar el nombre de la aplicación, versión, icono y archivos incluidos.
+    \item Compilar el instalador desde Inno Setup.
+    \item Probar el instalador en una carpeta limpia.
+\end{enumerate}
+
+El procedimiento de instalación para un usuario final se explica en la \textit{Documentación de usuario}.
+
+\section{Publicación de versiones en GitHub}
+
+Además del control de versiones mediante \textit{commits}, el proyecto puede organizarse mediante publicaciones o \textit{releases} en GitHub \cite{github_docs}. Una \textit{release} permite asociar una versión concreta del código con archivos preparados para distribución, como el instalador de Windows.
+
+En el contexto de este proyecto, una publicación puede incluir:
+
+\begin{itemize}
+    \item una etiqueta de versión;
+    \item una descripción de los cambios principales;
+    \item el instalador \texttt{UBU-Moodle-Assistant-Setup.exe};
+    \item indicaciones básicas de instalación o configuración;
+    \item advertencias sobre requisitos como Moodle, Ollama o micrófono.
+\end{itemize}
+
+La aplicación incluye además un botón de acceso al repositorio de GitHub. Este botón permite abrir la página del proyecto desde la interfaz, facilitando la consulta del código fuente, la documentación y las versiones publicadas.
+
+\section{Refactorización y organización del código}
+
+Durante el desarrollo fue necesario refactorizar la aplicación para evitar que todas las funcionalidades quedaran concentradas en pocos archivos. La incorporación de Moodle, IA, voz, historial, configuración, selección múltiple de asignaturas e interfaz hizo necesario separar responsabilidades.
+
+Las principales decisiones de organización fueron:
+
+\begin{itemize}
+    \item separar la interfaz gráfica en la carpeta \texttt{gui/};
+    \item separar la conexión con Moodle en la carpeta \texttt{moodle/};
+    \item separar las herramientas académicas de Moodle en la carpeta \texttt{tools/};
+    \item separar la comunicación con Ollama en la carpeta \texttt{llm/};
+    \item aislar la grabación, transcripción y reproducción en la carpeta \texttt{audio/};
+    \item centralizar utilidades, traducciones y preferencias en \texttt{utils/};
+    \item separar estilos visuales para facilitar cambios de tema;
+    \item mantener la configuración principal fuera del código fuente.
+\end{itemize}
+
+Esta organización facilita la incorporación de nuevas consultas a Moodle, la sustitución del modelo de IA, la mejora de la interfaz o la ampliación del sistema de audio sin modificar toda la aplicación.
+
+\section{Problemas habituales durante el desarrollo}
+
+Durante la ejecución desde código fuente pueden aparecer algunos problemas frecuentes.
+
+\subsection{Error de autenticación en Moodle}
+
+Puede deberse a una URL incorrecta, credenciales no válidas, falta de conexión o servicios web no habilitados. Se recomienda comprobar primero el acceso en navegador y después revisar la URL configurada.
+
+\subsection{Ollama no responde}
+
+Si el modo local o \textit{cloud} no responde, se recomienda comprobar que Ollama está instalado y activo. También puede probarse directamente desde terminal:
+
+\begin{verbatim}
+ollama run llama3.2
+\end{verbatim}
+
+o, en modo \textit{cloud}:
+
+\begin{verbatim}
+ollama run gemma4:31b-cloud
+\end{verbatim}
+
+\subsection{El modelo local configurado no existe}
+
+Si el usuario escribe desde la interfaz un modelo local que no está descargado en Ollama, la aplicación no podrá ejecutarlo correctamente. Para solucionarlo, debe instalarse previamente el modelo:
+
+\begin{verbatim}
+ollama pull nombre_del_modelo
+\end{verbatim}
+
+Después puede comprobarse con:
+
+\begin{verbatim}
+ollama run nombre_del_modelo
+\end{verbatim}
+
+\subsection{Error al grabar audio}
+
+Puede deberse a que no hay micrófono disponible, a que el sistema operativo no ha concedido permisos o a que otro programa está utilizando el dispositivo.
+
+\subsection{Problemas de rutas en el ejecutable}
+
+Al empaquetar con PyInstaller, algunas rutas cambian respecto al entorno de desarrollo. Por ello, los recursos como iconos, archivos de configuración o datos locales deben localizarse mediante funciones compatibles con ambos modos de ejecución.
+
+\section{Consideraciones para futuras versiones}
+
+Como posibles mejoras técnicas futuras se contemplan:
+
+\begin{itemize}
+    \item generar instaladores específicos para macOS y Linux;
+    \item ampliar la configuración avanzada de Ollama desde la interfaz, incluyendo servidor, modelo local, modelo \textit{cloud} y comprobación de disponibilidad;
+    \item mejorar la gestión de hilos o procesos en segundo plano para evitar bloqueos de la interfaz durante las respuestas del modelo;
+    \item ampliar la gestión de importación y exportación de datos de usuario;
+    \item mejorar el soporte para consultas que incluyan imágenes o archivos adjuntos;
+    \item ampliar las pruebas automatizadas;
+    \item revisar licencias y dependencias antes de una posible distribución pública o institucional.
+\end{itemize}

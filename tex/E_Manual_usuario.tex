@@ -1,0 +1,452 @@
+\apendice{Documentación de usuario}
+
+Este anexo explica cómo instalar y utilizar la aplicación Chatbot UBU desde el punto de vista de un usuario final. El objetivo es que cualquier persona pueda instalar la herramienta, iniciar sesión en una instancia Moodle compatible y realizar consultas académicas sin necesidad de preparar un entorno de desarrollo ni ejecutar comandos de Python.
+
+A diferencia de la documentación técnica de programación, este manual se centra en el uso de la aplicación ya instalada. Por tanto, se describen las pantallas principales, las opciones disponibles y los pasos habituales de uso.
+
+\section{Instalación de la aplicación}
+
+La forma recomendada de instalar la aplicación en Windows es utilizar el instalador generado para el proyecto. El instalador puede descargarse desde la sección de versiones publicadas del repositorio de GitHub del proyecto.
+
+El archivo del instalador puede denominarse, por ejemplo:
+
+\begin{verbatim}
+UBU-Moodle-Assistant-Setup.exe
+\end{verbatim}
+
+Este instalador permite utilizar Chatbot UBU como una aplicación normal de Windows. Por tanto, el usuario no necesita instalar Python, Visual Studio Code ni las dependencias del proyecto para utilizar la aplicación instalada.
+
+Como se muestra en la Figura~\ref{fig:instalador_inicio}, el proceso de instalación se realiza mediante un asistente tradicional de Windows.
+
+\imagen{instalador_inicio}{Pantalla inicial del instalador de Chatbot UBU}{0.75}
+
+\section{Pasos de instalación}
+
+Para instalar la aplicación, el usuario debe ejecutar el archivo de instalación y seguir los pasos indicados por el asistente.
+
+El procedimiento general es el siguiente:
+
+\begin{enumerate}
+    \item Ejecutar el archivo \ruta{UBU-Moodle-Assistant-Setup.exe}.
+    \item Aceptar las opciones indicadas por el instalador.
+    \item Seleccionar, si se desea, la creación de un acceso directo en el escritorio.
+    \item Finalizar la instalación.
+    \item Abrir la aplicación desde el acceso directo, el menú de inicio o la opción final del instalador.
+\end{enumerate}
+
+Durante la instalación, el asistente copia los archivos necesarios para ejecutar la aplicación y prepara el archivo de configuración inicial. En la Figura~\ref{fig:instalador_opciones} se muestra una de las pantallas del proceso de instalación.
+
+\imagen{instalador_opciones}{Opciones del instalador de Chatbot UBU}{0.75}
+
+Una vez finalizado el proceso, el instalador puede ofrecer la posibilidad de abrir la aplicación directamente, como se observa en la Figura~\ref{fig:instalador_finalizado}.
+
+\imagen{instalador_finalizado}{Finalización de la instalación de Chatbot UBU}{0.75}
+
+Tras la instalación, la carpeta de la aplicación contiene al menos el ejecutable y el archivo de configuración:
+
+\begin{verbatim}
+UBU-Moodle-Assistant.exe
+.env
+\end{verbatim}
+
+El archivo \ruta{.env} se genera durante la instalación, por lo que el usuario no tiene que crearlo manualmente en una instalación estándar.
+
+\section{Requisitos para usar la aplicación instalada}
+
+Para utilizar la aplicación instalada se necesitan los siguientes requisitos:
+
+\begin{itemize}
+    \item conexión a Internet;
+    \item credenciales válidas de Moodle;
+    \item acceso a una instancia Moodle compatible;
+    \item micrófono, si se desea utilizar la entrada por voz;
+    \item Ollama instalado, si se desea utilizar el modo local o el modo \textit{cloud}.
+\end{itemize}
+
+Si solo se desea abrir la aplicación instalada, no es necesario tener Python instalado en el equipo. Durante el desarrollo se ha utilizado Moodle Sandbox como entorno de pruebas. Para utilizar otra plataforma Moodle, esta debe tener habilitados los servicios web necesarios.
+
+\section{Primer inicio de la aplicación}
+
+Una vez instalada, la aplicación puede abrirse desde el acceso directo del escritorio, desde el menú de inicio de Windows o desde el archivo ejecutable de la aplicación.
+
+Al abrir Chatbot UBU, se muestra la ventana de inicio de sesión. En ella, el usuario debe introducir los datos necesarios para conectarse a Moodle: URL de Moodle, nombre de usuario y contraseña. Esta pantalla se muestra en la Figura~\ref{fig:login_aplicacion}.
+
+\imagen{login_aplicacion}{Ventana de inicio de sesión de Chatbot UBU}{0.75}
+
+Si los datos introducidos son correctos, se abre la ventana principal del asistente. En caso contrario, la aplicación muestra un mensaje de error indicando que no se ha podido iniciar sesión. La validación de acceso depende de Moodle y de los servicios web habilitados en la instancia utilizada.
+
+\section{Ventana principal}
+
+La ventana principal de la aplicación permite interactuar con Moodle mediante una interfaz conversacional. Desde esta pantalla, el usuario puede escribir preguntas, realizar consultas por voz, seleccionar asignaturas, revisar conversaciones anteriores y modificar la configuración.
+
+Como se puede ver en la Figura~\ref{fig:ventana_principal}, la interfaz se divide en varias zonas principales.
+
+\imagen{ventana_principal}{Ventana principal de Chatbot UBU}{0.95}
+
+Las zonas principales de la interfaz son:
+
+\begin{itemize}
+    \item \textbf{cabecera superior}: muestra la instancia Moodle conectada, el selector de modo de inteligencia artificial, el modelo activo, el idioma activo, la configuración, el acceso al repositorio de GitHub y el menú de usuario;
+    \item \textbf{zona de conversación}: muestra los mensajes del usuario y las respuestas del asistente mediante burbujas;
+    \item \textbf{campo de entrada}: permite escribir preguntas y enviarlas al asistente;
+    \item \textbf{botones de acción}: permiten enviar mensajes, usar voz y abrir preguntas habituales;
+    \item \textbf{panel lateral}: muestra asignaturas, buscador de cursos, botón de nueva conversación y conversaciones recientes;
+    \item \textbf{menú de configuración}: permite modificar preferencias de uso.
+\end{itemize}
+
+El panel lateral puede redimensionarse y también ocultarse mediante el botón situado en la parte superior izquierda. Esto permite dar más espacio a la conversación cuando sea necesario, como se observa en la Figura~\ref{fig:panel_lateral_oculto}.
+
+\imagen{panel_lateral_oculto}{Ventana principal con el panel lateral oculto}{0.95}
+
+\section{Consulta por texto}
+
+Para realizar una consulta por texto, el usuario debe escribir una pregunta en el campo de entrada y pulsar el botón de envío. La pregunta aparece en la conversación y el asistente genera una respuesta basada en la información disponible.
+
+En la Figura~\ref{fig:consulta_texto} se muestra un ejemplo de consulta realizada mediante texto.
+
+\imagen{consulta_texto}{Ejemplo de consulta por texto en Chatbot UBU}{0.95}
+
+Algunos ejemplos de preguntas son:
+
+\begin{itemize}
+    \item \textit{¿Qué asignaturas tengo?}
+    \item \textit{¿Qué tareas tengo pendientes?}
+    \item \textit{¿Qué cuestionarios hay disponibles?}
+    \item \textit{¿Qué eventos tengo esta semana?}
+    \item \textit{Resume la información de esta asignatura.}
+\end{itemize}
+
+El asistente interpreta la pregunta, consulta Moodle cuando es necesario y muestra una respuesta en la zona de conversación. Mientras la aplicación está generando una respuesta, los controles de entrada se bloquean temporalmente. Esto evita enviar varias consultas al mismo tiempo o iniciar una grabación de voz mientras el asistente todavía está procesando la respuesta anterior.
+
+\section{Preguntas habituales}
+
+La aplicación incluye un botón de preguntas habituales o sugeridas. Este botón permite mostrar ejemplos de consultas que el usuario puede realizar al asistente.
+
+Como se muestra en la Figura~\ref{fig:preguntas_habituales}, las preguntas sugeridas sirven como ayuda para iniciar una conversación o recordar consultas frecuentes.
+
+\imagen{preguntas_habituales}{Panel de preguntas habituales de Chatbot UBU}{0.85}
+
+Las preguntas sugeridas pueden incluir ejemplos relacionados con tareas disponibles, eventos de la semana, asignaturas del usuario o resumen de una asignatura. Además, las preguntas se adaptan al idioma configurado en la interfaz.
+
+\section{Consulta por voz}
+
+La aplicación también permite realizar consultas mediante voz. Para ello, el usuario debe utilizar el botón de entrada por voz y hablar a través del micrófono.
+
+El funcionamiento es el siguiente:
+
+\begin{enumerate}
+    \item El usuario pulsa el botón de voz.
+    \item La aplicación comienza a escuchar.
+    \item El usuario formula la pregunta.
+    \item El usuario vuelve a pulsar el botón para detener la grabación.
+    \item La aplicación transcribe el audio a texto.
+    \item El texto transcrito aparece en el campo de entrada para que el usuario pueda revisarlo.
+    \item Si la transcripción es correcta, el usuario pulsa enviar.
+\end{enumerate}
+
+La Figura~\ref{fig:grabacion_voz} muestra el estado de la aplicación durante la grabación de una consulta por voz.
+
+\imagen{grabacion_voz}{Grabación de una consulta por voz}{0.85}
+
+Después de la grabación, la transcripción aparece en el campo de entrada. Como se observa en la Figura~\ref{fig:transcripcion_voz}, el usuario puede revisar el texto antes de enviarlo.
+
+\imagen{transcripcion_voz}{Transcripción de voz antes del envío de la consulta}{0.85}
+
+Este diseño evita enviar automáticamente una transcripción incorrecta y permite que el usuario tenga control sobre la consulta antes de enviarla al asistente. Para utilizar esta opción es necesario disponer de un micrófono correctamente configurado en el sistema operativo.
+
+\section{Respuesta por audio}
+
+Además de mostrar las respuestas por pantalla, la aplicación puede reproducirlas mediante audio. Para ello, las respuestas del asistente incluyen un botón de altavoz.
+
+Al pulsar el botón de audio, la aplicación lee la respuesta en voz alta. Si la lectura está en curso, el usuario puede detenerla pulsando de nuevo el botón correspondiente. La Figura~\ref{fig:respuesta_audio} muestra una respuesta del asistente con la opción de reproducción de audio.
+
+\imagen{respuesta_audio}{Respuesta del asistente con opción de reproducción por audio}{0.85}
+
+El volumen de reproducción puede modificarse desde la configuración de la aplicación.
+
+\section{Selección de asignaturas}
+
+La aplicación permite trabajar con las asignaturas obtenidas desde Moodle. El usuario puede seleccionar una o varias asignaturas para que las consultas se realicen dentro de ese contexto.
+
+Como se muestra en la Figura~\ref{fig:seleccion_asignaturas}, las asignaturas aparecen en el panel lateral y pueden marcarse como contexto de la conversación.
+
+\imagen{seleccion_asignaturas}{Selección de asignaturas en el panel lateral}{0.85}
+
+Esto resulta útil cuando se quieren hacer preguntas específicas sobre una materia determinada o sobre un conjunto de asignaturas. Por ejemplo, el usuario puede consultar tareas, cuestionarios, contenidos o eventos relacionados con las asignaturas seleccionadas.
+
+Cuando una o varias asignaturas están seleccionadas, el asistente las utiliza como referencia para responder preguntas relacionadas con tareas, contenidos, cuestionarios o fechas. El usuario también puede quitar el filtro de asignatura para volver a realizar consultas generales sobre todos sus cursos.
+
+Cada cambio de selección reinicia el contexto interno de la conversación para evitar mezclar información de asignaturas anteriores con las nuevas consultas.
+
+\section{Colores asociados a asignaturas}
+
+Además de seleccionar asignaturas, la aplicación permite asociar colores a cada una de ellas. Esta funcionalidad facilita la identificación visual de los cursos dentro del panel lateral y en el contexto de la conversación.
+
+La Figura~\ref{fig:colores_asignaturas} muestra la selección de color para una asignatura.
+
+\imagen{colores_asignaturas}{Configuración de colores asociados a asignaturas}{0.75}
+
+El color seleccionado se guarda localmente, de forma que la aplicación puede conservar esta preferencia entre sesiones.
+
+\section{Buscador de asignaturas}
+
+El panel lateral incluye un buscador de asignaturas. Este campo permite filtrar visualmente los cursos disponibles escribiendo parte de su nombre.
+
+Como se observa en la Figura~\ref{fig:buscador_asignaturas}, el buscador resulta útil cuando el usuario tiene muchas asignaturas y quiere localizar una concreta sin desplazarse manualmente por toda la lista.
+
+\imagen{buscador_asignaturas}{Buscador de asignaturas en el panel lateral}{0.85}
+
+Si el campo de búsqueda está vacío, se muestran de nuevo todas las asignaturas disponibles.
+
+\section{Historial de conversaciones}
+
+La aplicación conserva un historial de conversaciones para que el usuario pueda consultar mensajes anteriores. Este historial se guarda localmente en archivos JSON.
+
+La Figura~\ref{fig:historial_conversaciones} muestra el panel de conversaciones recientes.
+
+\imagen{historial_conversaciones}{Historial de conversaciones recientes}{0.85}
+
+El historial permite consultar conversaciones anteriores, cargar una conversación reciente, fijar conversaciones importantes y eliminar conversaciones que ya no se necesiten.
+
+Aunque la aplicación conserva conversaciones anteriores, las consultas académicas se realizan obteniendo información actualizada de Moodle cuando es necesario. Es decir, el asistente no responde únicamente a partir de datos antiguos guardados en el historial, sino que consulta Moodle para trabajar con información reciente.
+
+\section{Nueva conversación}
+
+El usuario puede iniciar una nueva conversación desde el panel lateral. Esta opción limpia el contexto actual y permite comenzar una consulta nueva sin mezclarla con mensajes anteriores.
+
+La Figura~\ref{fig:nueva_conversacion} muestra el botón de nueva conversación dentro de la interfaz.
+
+\imagen{nueva_conversacion}{Botón para iniciar una nueva conversación}{0.85}
+
+Esta funcionalidad resulta útil cuando el usuario quiere cambiar de tema, consultar otras asignaturas o empezar una conversación sin arrastrar el contexto anterior.
+
+\section{Configuración de la aplicación}
+
+Desde la rueda de configuración, el usuario puede modificar diferentes preferencias de uso de la aplicación. La Figura~\ref{fig:configuracion_aplicacion} muestra la ventana de configuración.
+
+\imagen{configuracion_aplicacion}{Ventana de configuración de Chatbot UBU}{0.75}
+
+Entre las opciones disponibles se encuentran:
+
+\begin{itemize}
+    \item idioma de la interfaz;
+    \item tema visual claro u oscuro;
+    \item volumen de reproducción de audio;
+    \item modo de fecha;
+    \item fecha personalizada;
+    \item modelo local de Ollama.
+\end{itemize}
+
+Estas opciones permiten adaptar la aplicación a las preferencias del usuario y se guardan localmente para conservarse entre sesiones.
+
+\section{Modo de fecha}
+
+La configuración de fecha permite elegir cómo se proporciona la referencia temporal al asistente. El usuario puede utilizar fecha automática, no usar fecha de referencia o indicar una fecha personalizada.
+
+Como se observa en la Figura~\ref{fig:configuracion_fecha}, cuando la fecha personalizada no está activa, el campo correspondiente aparece deshabilitado para evitar confusión.
+
+\imagen{configuracion_fecha}{Configuración del modo de fecha}{0.75}
+
+Esta opción permite controlar cómo interpreta el asistente consultas relacionadas con fechas, eventos o tareas próximas.
+
+\section{Cambio de idioma}
+
+La aplicación permite cambiar el idioma de la interfaz desde la configuración. Actualmente se contemplan español, inglés y francés.
+
+La Figura~\ref{fig:cambio_idioma} muestra el selector de idioma disponible en la configuración.
+
+\imagen{cambio_idioma}{Selector de idioma de la aplicación}{0.75}
+
+Al cambiar el idioma, se actualizan los principales textos de la interfaz, como botones, mensajes, panel lateral, preguntas habituales, configuración y menús. Además, en la parte superior se muestra un indicador del idioma activo.
+
+El cambio de idioma afecta a la interfaz de la aplicación y a las instrucciones que recibe el asistente para responder en el idioma configurado.
+
+\section{Tema visual}
+
+La aplicación permite cambiar entre tema claro y tema oscuro. Esta opción se encuentra dentro del menú de configuración y permite adaptar la apariencia de la interfaz a las preferencias del usuario.
+
+La Figura~\ref{fig:tema_oscuro} muestra la aplicación con tema oscuro, mientras que la Figura~\ref{fig:tema_claro} muestra la misma interfaz con tema claro.
+
+\imagen{tema_oscuro}{Interfaz de Chatbot UBU en modo oscuro}{0.95}
+
+\imagen{tema_claro}{Interfaz de Chatbot UBU en modo claro}{0.95}
+
+El tema seleccionado se guarda localmente y se conserva al volver a abrir la aplicación.
+
+\section{Modo local y modo cloud}
+
+La aplicación puede trabajar con modelos de inteligencia artificial mediante Ollama. El usuario puede cambiar entre modo local y modo \textit{cloud} desde la barra superior de la aplicación.
+
+Como se muestra en la Figura~\ref{fig:modo_local_cloud}, la interfaz incluye un selector para cambiar el modo de inteligencia artificial utilizado.
+
+\imagen{modo_local_cloud}{Selector de modo local y modo cloud}{0.85}
+
+En modo local, el modelo se ejecuta en el propio equipo del usuario. Para utilizar este modo, es necesario tener Ollama instalado y haber descargado previamente el modelo correspondiente.
+
+Por ejemplo, para descargar un modelo local se puede usar:
+
+\begin{verbatim}
+ollama pull llama3.2
+\end{verbatim}
+
+Después se puede comprobar su funcionamiento con:
+
+\begin{verbatim}
+ollama run llama3.2
+\end{verbatim}
+
+En modo \textit{cloud}, la aplicación también se comunica con Ollama local, pero el modelo utilizado pertenece a Ollama Cloud. En este caso, la máquina debe estar vinculada previamente.
+
+Para vincular la máquina se debe ejecutar:
+
+\begin{verbatim}
+ollama signin
+\end{verbatim}
+
+Después se puede comprobar el modelo \textit{cloud} con:
+
+\begin{verbatim}
+ollama run gemma4:31b-cloud
+\end{verbatim}
+
+Si estos comandos funcionan correctamente, la aplicación podrá utilizar los modelos configurados.
+
+\section{Configuración del modelo local}
+
+Desde la configuración de la aplicación, el usuario puede seleccionar o escribir el nombre del modelo local que desea utilizar. Esta opción solo se habilita cuando el modo de inteligencia artificial activo es el modo local.
+
+La Figura~\ref{fig:modelo_local_configuracion} muestra el campo de configuración del modelo local cuando está disponible.
+
+\imagen{modelo_local_configuracion}{Configuración del modelo local de Ollama}{0.75}
+
+El modelo debe estar instalado previamente en Ollama. Si el usuario escribe un modelo que no está descargado, la aplicación no podrá utilizarlo correctamente hasta que se instale con el comando correspondiente.
+
+Cuando la aplicación está en modo \textit{cloud}, el campo de modelo local aparece deshabilitado, como se muestra en la Figura~\ref{fig:modelo_local_deshabilitado}.
+
+\imagen{modelo_local_deshabilitado}{Campo de modelo local deshabilitado en modo cloud}{0.75}
+
+\section{Indicador del modelo activo}
+
+La cabecera superior de la aplicación muestra el modo de IA y el modelo activo. Esto permite saber en todo momento si se está trabajando con un modelo local o con un modelo \textit{cloud}.
+
+Como se observa en la Figura~\ref{fig:indicador_modelo_activo}, esta información aparece junto al resto de controles superiores de la interfaz.
+
+\imagen{indicador_modelo_activo}{Indicador del modelo de inteligencia artificial activo}{0.85}
+
+Esta funcionalidad evita confusiones cuando el usuario cambia entre distintos modos o modelos de inteligencia artificial.
+
+\section{Acceso al repositorio de GitHub}
+
+La aplicación incluye un botón de acceso al repositorio de GitHub del proyecto. Al pulsarlo, se abre el navegador web con la página del repositorio.
+
+La Figura~\ref{fig:boton_github} muestra la ubicación del botón de GitHub dentro de la cabecera de la aplicación.
+
+\imagen{boton_github}{Botón de acceso al repositorio de GitHub}{0.85}
+
+Desde el repositorio se puede consultar el código fuente, la documentación asociada, el archivo README y las versiones publicadas en la sección de releases.
+
+\section{Menú de usuario y cierre de sesión}
+
+En la parte superior de la ventana aparece un icono de usuario. Al pulsarlo, se muestra un menú con información sobre el usuario conectado y la opción de cerrar sesión.
+
+Como se muestra en la Figura~\ref{fig:menu_usuario}, este menú permite identificar la cuenta activa y cerrar sesión cuando sea necesario.
+
+\imagen{menu_usuario}{Menú de usuario y opción de cierre de sesión}{0.75}
+
+El cierre de sesión permite volver a la pantalla de inicio para conectarse con otro usuario de Moodle.
+
+\section{Ayuda y documentación}
+
+La documentación principal del proyecto se encuentra en el repositorio de GitHub y en los documentos de memoria y anexos del TFG.
+
+El archivo README del repositorio recoge información básica del proyecto, instrucciones generales de uso, dependencias y consideraciones de instalación o configuración. La Figura~\ref{fig:repositorio_github} muestra el repositorio del proyecto abierto desde la aplicación.
+
+\imagen{repositorio_github}{Repositorio de GitHub del proyecto}{0.95}
+
+\section{Problemas habituales}
+
+A continuación se indican algunos problemas que pueden aparecer durante el uso de la aplicación.
+
+\subsection{La aplicación no se conecta a Moodle}
+
+En este caso se recomienda comprobar:
+
+\begin{itemize}
+    \item que la URL de Moodle sea correcta;
+    \item que el usuario y la contraseña sean válidos;
+    \item que exista conexión a Internet;
+    \item que Moodle tenga habilitados los servicios web necesarios.
+\end{itemize}
+
+\subsection{El modo local no responde}
+
+Si se utiliza Ollama en modo local, se debe comprobar:
+
+\begin{itemize}
+    \item que Ollama esté instalado;
+    \item que el servidor de Ollama esté activo;
+    \item que el modelo seleccionado esté descargado;
+    \item que el modelo responda correctamente desde la terminal.
+\end{itemize}
+
+\subsection{El modelo local configurado no está instalado}
+
+Si el usuario escribe o selecciona un modelo local que no está descargado en Ollama, la aplicación no podrá utilizarlo correctamente.
+
+Para solucionarlo, se debe instalar el modelo con:
+
+\begin{verbatim}
+ollama pull nombre_del_modelo
+\end{verbatim}
+
+Después puede comprobarse con:
+
+\begin{verbatim}
+ollama run nombre_del_modelo
+\end{verbatim}
+
+\subsection{El modo cloud no responde}
+
+Si se utiliza un modelo \textit{cloud} de Ollama, se debe comprobar:
+
+\begin{itemize}
+    \item que Ollama esté instalado;
+    \item que la máquina esté vinculada mediante \ruta{ollama signin};
+    \item que el modelo \textit{cloud} funcione desde la terminal;
+    \item que exista conexión a Internet.
+\end{itemize}
+
+\subsection{La voz no funciona}
+
+Si la entrada por voz no funciona correctamente, se recomienda comprobar:
+
+\begin{itemize}
+    \item que el micrófono esté conectado;
+    \item que el sistema operativo tenga permisos para usar el micrófono;
+    \item que el dispositivo de entrada seleccionado sea correcto;
+    \item que no haya otra aplicación bloqueando el micrófono.
+\end{itemize}
+
+\subsection{No aparecen asignaturas}
+
+Si no aparecen asignaturas en el panel lateral, se recomienda comprobar:
+
+\begin{itemize}
+    \item que el usuario tenga cursos asignados en Moodle;
+    \item que la instancia Moodle permita consultar cursos mediante servicios web;
+    \item que las credenciales utilizadas correspondan al usuario correcto.
+\end{itemize}
+
+\section{Limitaciones y consideraciones}
+
+La aplicación se ha desarrollado como prototipo funcional dentro de un Trabajo de Fin de Grado. Por ello, algunas funcionalidades pueden depender de la configuración concreta de Moodle, de los servicios web habilitados y de los permisos del usuario conectado.
+
+La versión actual está orientada principalmente a Windows. En futuras versiones podría estudiarse la generación de instaladores específicos para otros sistemas operativos, así como la ampliación de consultas a más elementos de Moodle.
+
+También debe tenerse en cuenta que el uso de modelos locales depende de los recursos del equipo del usuario. Algunos modelos pueden requerir más memoria o capacidad de procesamiento. En modo \textit{cloud}, el funcionamiento depende de la vinculación de la máquina con Ollama y de la disponibilidad del servicio correspondiente.
+
+\section{Resumen de uso}
+
+De forma resumida, el uso habitual de Chatbot UBU consiste en abrir la aplicación, iniciar sesión en Moodle, seleccionar una o varias asignaturas si se desea acotar el contexto, formular una consulta por texto o voz y revisar la respuesta generada.
+
+La aplicación actúa como una capa de apoyo sobre Moodle. No sustituye a la plataforma original, sino que facilita el acceso a información académica mediante una interacción más directa y natural.

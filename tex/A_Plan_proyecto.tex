@@ -1,0 +1,211 @@
+\apendice{Plan de proyecto}
+
+Este apéndice recoge la planificación seguida durante el desarrollo de Chatbot UBU, el seguimiento realizado mediante GitHub y el análisis de viabilidad legal y económica del proyecto.
+
+El desarrollo se ha llevado a cabo de forma incremental, partiendo de una línea previa relacionada con asistentes para Moodle y evolucionando hacia una aplicación de escritorio completa. El punto de partida estaba más próximo a un asistente con respuestas controladas o basadas en reglas. En este Trabajo de Fin de Grado se ha replanteado el enfoque para construir una aplicación externa a Moodle, conectada mediante servicios web REST y apoyada en modelos de lenguaje de gran tamaño para generar respuestas más naturales.
+
+Este cambio tecnológico ha sido uno de los aspectos principales del proyecto. La evolución no ha consistido únicamente en añadir nuevas funciones, sino en pasar de un planteamiento inicial más limitado a una arquitectura modular con interfaz gráfica propia, integración con Moodle, inteligencia artificial, voz, persistencia local, configuración y distribución mediante ejecutable e instalador.
+
+\section{Planificación del trabajo}
+
+La planificación del proyecto se organizó en sprints. Cada sprint agrupó un conjunto de tareas relacionadas con una fase concreta del desarrollo. Aunque algunas tareas se solaparon en el tiempo, esta división permitió mantener una visión clara del avance y adaptar el proyecto a las revisiones realizadas durante las reuniones de seguimiento.
+
+Las fechas indicadas son aproximadas y reflejan la organización temporal seguida durante el desarrollo del TFG. En cada sprint se fueron incorporando mejoras funcionales, técnicas o documentales, hasta llegar a una versión final más completa y distribuible.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.1cm} p{2.8cm} X}
+\toprule
+\textbf{Sprint} & \textbf{Fechas aproximadas} & \textbf{Trabajo realizado} \\
+\midrule
+Sprint 1 & 01/04/2026 -- 07/04/2026 & Revisión del punto de partida, análisis de trabajos previos relacionados con Moodle, definición del alcance del TFG y planteamiento del cambio tecnológico hacia una aplicación de escritorio externa. \\
+
+Sprint 2 & 08/04/2026 -- 14/04/2026 & Creación del prototipo inicial de interfaz gráfica con una ventana básica de conversación, campo de entrada de texto y estructura inicial de \textit{chat}. \\
+
+Sprint 3 & 15/04/2026 -- 21/04/2026 & Implementación del inicio de sesión, obtención del \textit{token} y primeras llamadas a los servicios web REST de Moodle. \\
+
+Sprint 4 & 22/04/2026 -- 28/04/2026 & Desarrollo de consultas académicas sobre usuario conectado, cursos, contenidos, tareas, cuestionarios y eventos del calendario. \\
+
+Sprint 5 & 29/04/2026 -- 05/05/2026 & Integración con Ollama, definición de \textit{prompts} y generación de respuestas en lenguaje natural a partir de información obtenida desde Moodle. \\
+
+Sprint 6 & 06/05/2026 -- 12/05/2026 & Refactorización del proyecto y reorganización del código en módulos para separar interfaz, conexión con Moodle, cliente de IA, audio, estilos, configuración y utilidades. \\
+\bottomrule
+\end{tabularx}
+\caption{Organización del desarrollo por sprints, primera parte}
+\label{tab:sprints-proyecto-1}
+\end{table}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.1cm} p{2.8cm} X}
+\toprule
+\textbf{Sprint} & \textbf{Fechas aproximadas} & \textbf{Trabajo realizado} \\
+\midrule
+Sprint 7 & 13/05/2026 -- 19/05/2026 & Incorporación de entrada por voz, grabación de audio, transcripción mediante Whisper, revisión manual del texto transcrito y reproducción de respuestas mediante audio. \\
+
+Sprint 8 & 20/05/2026 -- 26/05/2026 & Mejora de la interfaz y de la experiencia de usuario: burbujas de conversación, panel lateral, historial, colores por asignatura, selector de idioma, menú de usuario y preguntas habituales. \\
+
+Sprint 9 & 27/05/2026 -- 02/06/2026 & Implementación de persistencia local mediante archivos \textit{JSON}, guardado de conversaciones, preferencias, colores asociados a asignaturas y configuración de usuario. \\
+
+Sprint 10 & 03/06/2026 -- 09/06/2026 & Preparación de la distribución: generación del ejecutable con PyInstaller, adaptación de rutas de recursos, icono propio y creación del instalador de Windows mediante Inno Setup. \\
+
+Sprint 11 & 10/06/2026 -- 20/06/2026 & Redacción y revisión de memoria, anexos, requisitos, diseño, manual de usuario, manual del programador, sostenibilidad, bibliografía y conclusiones. \\
+
+Sprint 12 & 21/06/2026 -- 03/07/2026 & Mejoras finales tras revisiones: selección múltiple de asignaturas, configuración del modelo local de Ollama, indicador del modelo activo, botón de acceso a GitHub, actualización de documentación y revisión de referencias. \\
+\bottomrule
+\end{tabularx}
+\caption{Organización del desarrollo por sprints, segunda parte}
+\label{tab:sprints-proyecto-2}
+\end{table}
+
+Esta planificación permitió que el proyecto avanzara de forma controlada. En primer lugar se validó la viabilidad técnica de la aplicación, después se incorporó la conexión con Moodle y posteriormente se añadieron las funcionalidades de inteligencia artificial, voz, persistencia, interfaz avanzada y distribución.
+
+\section{Seguimiento mediante GitHub}
+
+Durante el desarrollo se ha utilizado Git para el control de versiones y GitHub como repositorio remoto. El uso de \textit{commits} permitió conservar versiones intermedias del código, registrar cambios relevantes y recuperar estados anteriores en caso de error \cite{git_docs,github_docs}.
+
+Además, se emplearon \textit{issues} para organizar tareas concretas del desarrollo. Esta forma de trabajo permitió dividir el proyecto en objetivos pequeños y comprobar cada funcionalidad de forma independiente antes de continuar con la siguiente.
+
+Entre las tareas gestionadas mediante GitHub se encuentran la reorganización inicial de carpetas, la incorporación de entrada por voz, las mejoras de interfaz, el selector de modo local y modo \textit{cloud}, la configuración de idioma y tema visual, los colores asociados a asignaturas, el historial de conversaciones, la generación del ejecutable, la creación del instalador, la selección múltiple de asignaturas, la configuración del modelo local de Ollama y la actualización de la documentación.
+
+El seguimiento mediante GitHub facilitó la trazabilidad entre cambios realizados y funcionalidades implementadas. También permitió separar las mejoras de la aplicación de los cambios de documentación, realizando \textit{commits} específicos para cada bloque cuando fue necesario.
+
+\section{Uso de herramientas de inteligencia artificial durante el desarrollo}
+
+Durante el desarrollo del proyecto se han utilizado herramientas de inteligencia artificial generativa como apoyo puntual en distintas fases del trabajo. Su uso se ha planteado como una herramienta auxiliar para mejorar la organización, obtener ideas, resolver dudas concretas y agilizar determinadas tareas, manteniendo siempre la revisión, adaptación y validación manual por parte de la autora.
+
+En primer lugar, la inteligencia artificial se ha utilizado como apoyo en la organización del trabajo en GitHub. En concreto, ha servido para proponer redacciones iniciales de \textit{issues}, organizar tareas en bloques más pequeños y plantear criterios de aceptación para algunas funcionalidades. Estas propuestas fueron revisadas y adaptadas posteriormente al estado real del proyecto.
+
+También se ha utilizado como ayuda en la búsqueda y estructuración de información relacionada con trabajos similares. En este caso, la IA sirvió para orientar la búsqueda de proyectos, asistentes académicos, herramientas relacionadas con Moodle y soluciones basadas en modelos de lenguaje. No obstante, las referencias incluidas en la memoria se han contrastado y documentado mediante fuentes bibliográficas concretas.
+
+Otro uso relevante ha sido la generación de ideas de mejora para la aplicación. A partir del estado del proyecto y de las reuniones de seguimiento, la IA se utilizó para plantear posibles mejoras de interfaz, organización del código, configuración de usuario y experiencia de uso. Algunas de estas ideas fueron descartadas y otras se adaptaron al alcance real del Trabajo de Fin de Grado.
+
+En cuanto al desarrollo de código, la inteligencia artificial se ha utilizado como apoyo para obtener estructuras iniciales, ejemplos de implementación o alternativas de organización. El código generado no se incorporó de forma automática, sino que fue revisado, modificado, integrado y probado dentro del proyecto. La adaptación al funcionamiento real de la aplicación, la corrección de errores y la validación final fueron realizadas durante el desarrollo.
+
+Por último, la IA también se ha empleado para resolver dudas puntuales relacionadas con Python, PyQt6, integración con Moodle, configuración de herramientas, errores de compilación en \LaTeX{} y redacción técnica. En todos los casos, las respuestas obtenidas se utilizaron como orientación y fueron contrastadas con el funcionamiento real del sistema o con la documentación correspondiente cuando era necesario.
+
+Las decisiones finales de diseño, la integración de funcionalidades y la validación del sistema corresponden a la autora del Trabajo de Fin de Grado.
+
+\section{Evolución del desarrollo}
+
+El proyecto comenzó con una fase de revisión del punto de partida. La línea inicial estaba relacionada con asistentes para Moodle, pero con un comportamiento más limitado, cercano a un \textit{chatbot} con reglas o respuestas más predefinidas. A partir de ese contexto, se decidió evolucionar hacia una aplicación más flexible, capaz de conectarse a Moodle, obtener datos reales y generar respuestas en lenguaje natural.
+
+La primera fase práctica consistió en comprobar la viabilidad de una aplicación de escritorio en Python. Para ello se desarrolló una interfaz sencilla con una zona de conversación y un campo de entrada. Esta primera versión permitió validar que el usuario podía escribir una pregunta y recibir una respuesta generada por un modelo de lenguaje.
+
+Posteriormente se incorporó la conexión con Moodle mediante servicios web REST. Esta fase fue fundamental, ya que permitió pasar de un asistente genérico a un asistente conectado a datos académicos reales. A partir de esta integración se añadieron consultas sobre usuario conectado, cursos, contenidos, tareas, cuestionarios y eventos del calendario \cite{moodle_webservices,moodle_webservice_api}.
+
+Una vez obtenidos los datos desde Moodle, se trabajó en la integración con modelos de lenguaje mediante Ollama. La decisión de separar la obtención de datos y la generación de respuestas fue importante: Moodle actúa como fuente de información académica, mientras que el modelo de lenguaje se utiliza para redactar la respuesta de forma comprensible \cite{ollama_docs,ollama_api}.
+
+A medida que el proyecto creció, fue necesario reorganizar el código. La refactorización permitió separar responsabilidades en módulos: interfaz gráfica, cliente Moodle, herramientas Moodle, cliente de inteligencia artificial, audio, configuración, estilos y utilidades. Esta reorganización facilitó la incorporación de nuevas funcionalidades sin tener que modificar todo el sistema.
+
+Después se incorporó la entrada por voz. El usuario puede iniciar la grabación, detenerla manualmente y revisar la transcripción antes de enviar la consulta. También se añadió la reproducción de respuestas mediante audio, con posibilidad de detener la lectura.
+
+En las últimas fases se trabajó especialmente en la experiencia de usuario. Se añadieron burbujas de conversación, historial, colores por asignatura, configuración visual, selector de idioma, preguntas habituales, menú de usuario, scroll automático del chat, buscador de asignaturas, selección múltiple de asignaturas, configuración del modelo local de Ollama e indicador del modelo activo.
+
+Finalmente, se preparó la aplicación para su distribución mediante ejecutable e instalador. Para ello fue necesario adaptar rutas de recursos, almacenamiento local, configuración externa, icono de la aplicación y comportamiento en entorno empaquetado.
+
+\section{Viabilidad legal y económica}
+
+Esta sección analiza los aspectos legales y económicos relacionados con el proyecto. Aunque se trata de un Trabajo de Fin de Grado desarrollado en un contexto académico, es importante valorar las implicaciones que tendría una posible distribución pública o implantación institucional.
+
+\subsection{Viabilidad legal}
+
+El proyecto utiliza librerías, herramientas y servicios externos. Por tanto, cualquier distribución pública o institucional debería revisar las licencias de las dependencias empleadas, así como las condiciones de uso de los modelos de inteligencia artificial utilizados.
+
+Python se utiliza como lenguaje principal del proyecto y está distribuido bajo la licencia de la Python Software Foundation \cite{python_license}. Además, las librerías instaladas mediante \texttt{pip} deben revisarse individualmente, ya que cada una puede tener su propia licencia.
+
+PyQt6 requiere especial atención, ya que Riverbank Computing indica que PyQt está disponible bajo licencia GNU GPL v3 y licencia comercial \cite{pyqt6_license}. Esto implica que, si la aplicación se distribuye públicamente utilizando la versión GPL de PyQt6, deben respetarse las condiciones de dicha licencia. Si se planteara una distribución cerrada o incompatible con GPL, sería necesario valorar una licencia comercial o estudiar alternativas tecnológicas.
+
+Moodle se distribuye como software de código abierto bajo la licencia GNU GPL, lo que permite su uso, modificación y redistribución bajo las condiciones de dicha licencia \cite{moodle_license,gplv3}. En este proyecto no se modifica Moodle ni se distribuye una versión alterada de la plataforma, sino que se consume información mediante sus servicios web.
+
+PyInstaller se utiliza para generar el ejecutable de la aplicación. Su uso facilita la distribución, pero no elimina la necesidad de revisar las licencias de las dependencias empaquetadas dentro del ejecutable \cite{pyinstaller_license}. Inno Setup se ha utilizado para preparar el instalador de Windows y también requiere revisar sus condiciones de uso si se plantea una distribución pública o comercial \cite{inno_setup_license}.
+
+Ollama permite utilizar modelos de lenguaje tanto en modo local como en modo \textit{cloud}. La herramienta se distribuye bajo licencia MIT, pero cada modelo utilizado puede estar sujeto a condiciones propias de uso, distribución o explotación comercial \cite{ollama_license,ollama_models}. Por este motivo, una implantación real debería revisar las condiciones del modelo concreto configurado.
+
+Whisper se utiliza para la transcripción de voz y su repositorio se distribuye bajo licencia MIT \cite{whisper_license}. Aun así, en una distribución real sería recomendable revisar también las condiciones de los modelos descargados y de cualquier dependencia adicional utilizada para la transcripción o reproducción de audio.
+
+En cuanto a la licencia final del producto, durante el desarrollo académico no se ha planteado una distribución comercial. Si el proyecto se publicara de forma abierta manteniendo PyQt6 en su versión GPL, una opción coherente sería publicar el código bajo una licencia compatible con GPL. Si se quisiera una distribución cerrada o comercial, habría que revisar la adquisición de licencias comerciales o el cambio de tecnología de interfaz.
+
+\subsection{Credenciales y protección de datos}
+
+La aplicación necesita que el usuario introduzca sus credenciales de Moodle para iniciar sesión y obtener información académica asociada a su cuenta. Estas credenciales se utilizan en tiempo de ejecución para solicitar un \textit{token} de acceso a Moodle mediante los servicios web configurados.
+
+Una vez obtenido el \textit{token}, las consultas se realizan utilizando dicho mecanismo de autenticación y quedan limitadas por los permisos del usuario conectado. Por tanto, la aplicación no accede a información académica de forma general, sino únicamente a aquella que Moodle permite consultar al usuario autenticado.
+
+El proyecto evita incluir credenciales fijas o claves privadas dentro de la aplicación. En el caso del modo \textit{cloud} de Ollama, tampoco se almacena una \textit{API key} en el código ni en el archivo de configuración. La autenticación se delega en la instalación local de Ollama, que debe estar previamente vinculada en la máquina del usuario \cite{ollama_authentication}.
+
+Las conversaciones y preferencias se almacenan localmente para mejorar la experiencia de uso. Este almacenamiento incluye información como historial de conversaciones, idioma seleccionado, tema visual, volumen de audio, colores asociados a asignaturas, modelo local configurado y otras preferencias de uso.
+
+En una implantación real sobre una plataforma institucional, como UBUVirtual, sería necesario revisar la política de protección de datos, el tratamiento de información académica, los permisos del usuario y las condiciones de conservación de datos locales. También sería recomendable informar al usuario de qué datos se almacenan localmente, dónde se guardan y cómo pueden eliminarse.
+
+\subsection{Viabilidad económica}
+
+Durante el desarrollo académico se han utilizado principalmente herramientas gratuitas o de libre acceso. Por tanto, el coste directo del proyecto ha sido bajo. Sin embargo, para valorar una posible evolución futura o implantación institucional es útil realizar una estimación económica aproximada.
+
+La estimación se ha realizado considerando el coste del tiempo de desarrollo, el coste empresarial asociado a la Seguridad Social y una imputación orientativa del equipo utilizado. Para el cálculo laboral se ha tomado como referencia una tarifa bruta de 15 euros por hora y un total aproximado de 300 horas de trabajo.
+
+Sobre el salario bruto se ha añadido una estimación de cotización empresarial. En 2026, la normativa de cotización recoge, entre otros conceptos, contingencias comunes a cargo de la empresa, mecanismo de equidad intergeneracional, Fondo de Garantía Salarial, formación profesional, desempleo y contingencias profesionales. Algunos porcentajes son generales y otros dependen del tipo de contrato o actividad, por lo que el cálculo se plantea como una aproximación y no como una nómina real \cite{boe_cotizacion_2026}.
+
+También se ha considerado el equipo de desarrollo. El portátil utilizado tuvo un precio de compra aproximado de 1.000 euros, con impuestos incluidos, y se ha usado durante tres meses para el desarrollo del proyecto. Aunque se trata de un equipo personal adquirido con anterioridad, se incluye una imputación económica proporcional para reflejar el uso del recurso durante el TFG.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{0.30\textwidth} p{0.22\textwidth} X}
+\toprule
+\textbf{Concepto} & \textbf{Estimación} & \textbf{Consideración} \\
+\midrule
+Tiempo de desarrollo & 300 horas & Análisis, programación, pruebas, refactorización, documentación y preparación de la entrega. \\
+
+Coste bruto de desarrollo & 4.500 euros & Estimación calculada con una tarifa bruta orientativa de 15 euros por hora. \\
+
+Coste empresarial estimado & 1.379,25 euros & Estimación aproximada aplicando un 30,65 \% sobre el coste bruto. Este porcentaje incluye contingencias comunes, MEI, FOGASA, formación profesional y desempleo empresarial ordinario. No incluye contingencias profesionales específicas, al depender de la actividad concreta. \\
+
+Coste laboral total estimado & 5.879,25 euros & Suma del coste bruto de desarrollo y la estimación de cotización empresarial. \\
+
+Equipo de desarrollo & 41,67 euros imputados & Amortización proporcional del portátil personal utilizado. Se toma como referencia un precio de compra de 1.000 euros, con impuestos incluidos, una vida útil estimada de 72 meses y tres meses de uso durante el proyecto. \\
+
+Herramientas de desarrollo & 0 euros & Python, Visual Studio Code, Git, GitHub, PyInstaller e Inno Setup se han utilizado sin coste directo en el contexto académico del proyecto. \\
+
+PyQt6 & Variable & Puede requerir licencia comercial si la distribución final no es compatible con GPL. \\
+
+Modelos locales & 0 euros por consulta & No generan coste por uso, pero requieren hardware suficiente para ejecutar el modelo. \\
+
+Modelos \textit{cloud} & Variable & Pueden generar costes según proveedor, modelo utilizado y volumen de consultas. \\
+
+Mantenimiento & Variable & Revisión de dependencias, cambios en Moodle, actualización de modelos, pruebas, soporte y adaptación a nuevas versiones. \\
+
+Distribución & 0 euros directos & La generación del ejecutable e instalador no supone coste directo en el contexto académico, aunque requiere pruebas adicionales. \\
+\bottomrule
+\end{tabularx}
+\caption{Estimación económica orientativa del proyecto}
+\label{tab:estimacion-economica}
+\end{table}
+
+Desde el punto de vista académico, el proyecto es viable porque no ha requerido contratación de servicios de pago ni adquisición de licencias durante el desarrollo. El principal coste ha sido el tiempo dedicado al análisis, implementación, pruebas y documentación.
+
+En una posible implantación real, los costes principales podrían aparecer en cuatro áreas: licencia de interfaz si fuera necesaria, uso de modelos \textit{cloud}, mantenimiento técnico y adaptación a una instancia Moodle institucional.
+
+\subsection{Riesgos económicos y técnicos}
+
+Además de los costes directos, existen riesgos que podrían afectar a la viabilidad futura del proyecto:
+
+\begin{itemize}
+    \item cambios en los servicios web de Moodle o en los permisos disponibles;
+    \item necesidad de adaptar la aplicación a una instancia Moodle institucional concreta;
+    \item coste de modelos \textit{cloud} si el número de consultas aumenta;
+    \item incompatibilidades futuras con versiones de Python o dependencias;
+    \item necesidad de revisar licencias si se modifica el modo de distribución;
+    \item costes de soporte técnico si la aplicación se utiliza por usuarios reales;
+    \item obligación de revisar el tratamiento de datos académicos en una implantación institucional.
+\end{itemize}
+
+Estos riesgos no impiden la viabilidad del proyecto en el contexto académico, pero deben tenerse en cuenta si la aplicación evoluciona hacia un uso real o institucional.
+
+\subsection{Conclusión de viabilidad}
+
+El proyecto es viable dentro del contexto académico en el que se ha desarrollado. Las herramientas empleadas permiten construir un prototipo funcional sin costes directos elevados y con una arquitectura ampliable.
+
+Para una distribución pública o institucional sería necesario realizar una revisión más detallada de licencias, condiciones de uso de modelos \textit{cloud}, tratamiento de datos académicos y políticas de seguridad. Aun así, el enfoque adoptado durante el desarrollo favorece la viabilidad futura, ya que evita almacenar claves privadas en el código, utiliza configuración externa y mantiene separadas las partes principales del sistema.

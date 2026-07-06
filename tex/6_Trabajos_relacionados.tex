@@ -1,0 +1,153 @@
+\capitulo{6}{Trabajos relacionados}
+
+En este capítulo se analizan diferentes soluciones relacionadas con el proyecto desarrollado. El objetivo es comparar Chatbot UBU con otras aplicaciones, \textit{plugins} y asistentes conversacionales aplicados al ámbito educativo, especialmente aquellos relacionados con Moodle, plataformas LMS, modelos de lenguaje y sistemas de consulta mediante lenguaje natural.
+
+El proyecto desarrollado se sitúa en un punto intermedio entre varias líneas de trabajo: las aplicaciones de acceso a Moodle, los \textit{plugins} de inteligencia artificial integrados en plataformas LMS, los asistentes conversacionales universitarios, los sistemas de consulta basados en lenguaje natural y los trabajos previos desarrollados en el contexto de la Universidad de Burgos.
+
+Por este motivo, se han seleccionado trabajos que no son idénticos a Chatbot UBU, pero que comparten características relevantes con él.
+
+\section{Criterios de selección}
+
+La selección de trabajos relacionados no busca comparar únicamente herramientas idénticas a Chatbot UBU, ya que el proyecto combina varias dimensiones: integración con Moodle, aplicación externa de escritorio, lenguaje natural, modelos de lenguaje, voz, historial local y consulta de información académica.
+
+Por este motivo, se han considerado soluciones relacionadas con Moodle o con plataformas LMS, herramientas que permiten consultas mediante lenguaje natural, sistemas basados en modelos de lenguaje o técnicas de inteligencia artificial, asistentes orientados a usuarios universitarios y trabajos previos relacionados con Moodle dentro del contexto de la Universidad de Burgos.
+
+A partir de estos criterios se han seleccionado varias soluciones representativas: Moodle App, AI Chat Block para Moodle, CHATAI, AI Teaching \& Learning Assistant for Moodle, Unimib Assistant, BARKPLUG V.2, Jill Watson, VTA-bot, UBUVoiceAssistant y UBUMonitor.
+
+\section{Moodle App}
+
+Moodle App es la aplicación móvil oficial de Moodle. Permite acceder a cursos, consultar contenidos, recibir notificaciones, revisar calificaciones, entregar tareas, realizar cuestionarios y participar en foros desde un dispositivo móvil. Además, permite trabajar con determinados contenidos sin conexión, lo que facilita el acceso a la plataforma en contextos de movilidad \cite{moodle_app,moodle_app_features}.
+
+Esta herramienta está directamente relacionada con el proyecto porque también busca facilitar el acceso a Moodle. Sin embargo, su enfoque es diferente. Moodle App mantiene una navegación tradicional basada en menús, cursos, actividades y secciones. El usuario debe buscar manualmente la información dentro de la estructura de la plataforma.
+
+Chatbot UBU, en cambio, propone una interacción conversacional. El usuario puede realizar preguntas como ``¿qué tareas tengo pendientes?'' o ``¿qué cuestionarios tengo disponibles?'', y la aplicación interpreta la intención de la consulta para obtener información de Moodle y devolver una respuesta más directa.
+
+Por tanto, Moodle App puede entenderse como una aplicación oficial de acceso móvil a Moodle, mientras que Chatbot UBU se plantea como una capa conversacional externa orientada a simplificar determinadas consultas académicas.
+
+\section{AI Chat Block para Moodle}
+
+AI Chat Block es un \textit{plugin} disponible en el directorio oficial de \textit{plugins} de Moodle. Su objetivo es integrar un cliente de \textit{chatbot} dentro de Moodle, con historial de conversación y diferentes modos de visualización, como panel lateral, ventana modal o pantalla completa \cite{ai_chat_block}.
+
+Esta solución se aproxima al objetivo general del proyecto, ya que incorpora inteligencia artificial dentro del entorno Moodle. Además, permite trabajar con distintos modelos de lenguaje mediante un componente de gestión de IA.
+
+La diferencia principal es el modo de integración. AI Chat Block requiere instalar un \textit{plugin} dentro de Moodle. En un entorno institucional real, como UBUVirtual, la instalación de \textit{plugins} no depende del usuario final ni del desarrollador del TFG, sino de los administradores de la plataforma.
+
+Por este motivo, en Chatbot UBU se optó por una aplicación externa de escritorio que se comunica con Moodle mediante servicios web REST, sin modificar la instalación de Moodle ni requerir permisos de administración sobre la plataforma \cite{moodle_webservices,moodle_webservice_api}.
+
+Además, el planteamiento del proyecto exigía desarrollar una aplicación propia, con interfaz independiente y funcionalidades específicas como entrada por voz, historial local, configuración de usuario, selección de asignaturas y selección de modo de IA. Esta decisión permitió mantener el proyecto dentro del alcance del TFG y trabajar sobre una arquitectura controlada por la propia aplicación.
+
+\section{CHATAI}
+
+CHATAI es un asistente virtual inteligente aplicado al ámbito educativo. Según la publicación consultada, se utiliza como apoyo en la asignatura de Fisiopatología General en la carrera de Enfermería, ofreciendo una experiencia interactiva tanto en Moodle como en WhatsApp \cite{chatai}.
+
+Este trabajo está relacionado con Chatbot UBU porque también utiliza inteligencia artificial para apoyar el proceso de enseñanza-aprendizaje dentro de un entorno académico y conectado con Moodle. Además, ambos proyectos comparten la idea de facilitar la interacción del usuario con contenidos o información académica mediante un asistente conversacional.
+
+No obstante, CHATAI se centra en una asignatura concreta y en el apoyo al aprendizaje de contenidos específicos. Chatbot UBU tiene un enfoque más general sobre Moodle: consultar cursos, tareas, cuestionarios, calendario, contenidos y otra información académica disponible para el usuario conectado.
+
+\section{AI Teaching \& Learning Assistant for Moodle}
+
+AI Teaching \& Learning Assistant for Moodle es un sistema descrito como un \textit{plugin} modular para Moodle basado en \textit{Retrieval-Augmented Generation}, conocido como RAG. Su objetivo es ofrecer tutoría interactiva a estudiantes y herramientas supervisadas para docentes, utilizando materiales proporcionados por el profesorado como base para las respuestas \cite{ai_teaching_learning_moodle}.
+
+Esta solución es una de las más cercanas al proyecto desarrollado porque se integra con Moodle y utiliza modelos de lenguaje para responder de forma fundamentada. Además, presta atención al problema de las alucinaciones, ya que las respuestas del modelo se apoyan en materiales docentes concretos.
+
+La diferencia principal es que este trabajo tiene un enfoque de tutoría y aprendizaje sobre materiales educativos. Chatbot UBU, en cambio, se centra en facilitar el acceso a información operativa de Moodle, como cursos, tareas, cuestionarios, calendario o contenidos. Es decir, no pretende sustituir al profesorado ni actuar como tutor sobre una materia concreta, sino simplificar la consulta de información académica ya disponible en la plataforma.
+
+\section{Unimib Assistant}
+
+Unimib Assistant es un \textit{chatbot} basado en RAG diseñado para estudiantes de la Universidad de Milano-Bicocca. Su objetivo es proporcionar información y soluciones a necesidades concretas del alumnado mediante un sistema de pregunta-respuesta \cite{unimib_assistant}.
+
+Este trabajo es relevante porque comparte con Chatbot UBU la idea de crear un asistente conversacional orientado al contexto universitario. Ambos proyectos buscan reducir la dificultad de encontrar información académica o institucional dispersa en diferentes fuentes.
+
+Sin embargo, Unimib Assistant se centra en información universitaria general y utiliza documentos y enlaces como base de conocimiento. Chatbot UBU se diferencia porque obtiene información académica directamente desde Moodle mediante servicios web REST. Esto permite trabajar con datos actualizados de la plataforma, en lugar de depender únicamente de documentos cargados previamente.
+
+\section{BARKPLUG V.2}
+
+BARKPLUG V.2 es un \textit{chatbot} basado en modelos de lenguaje y RAG desarrollado para mejorar el acceso a recursos universitarios en Mississippi State University. Su objetivo es proporcionar información sobre departamentos académicos, programas, instalaciones del campus y recursos estudiantiles \cite{barkplug}.
+
+Este sistema está relacionado con Chatbot UBU porque ambos buscan mejorar el acceso a información universitaria mediante lenguaje natural. También comparten la idea de evitar que el usuario tenga que navegar manualmente por múltiples páginas o secciones para encontrar lo que necesita.
+
+La diferencia principal es el tipo de información gestionada. BARKPLUG V.2 está orientado a recursos generales de una universidad, mientras que Chatbot UBU se centra en información procedente de Moodle y asociada a la actividad académica del usuario autenticado.
+
+\section{Jill Watson}
+
+Jill Watson es un asistente docente virtual desarrollado en Georgia Tech. Su objetivo es ayudar a estudiantes respondiendo preguntas sobre materiales de curso, libros de texto o dudas frecuentes. En sus versiones más recientes, se apoya en modelos de lenguaje, técnicas de recuperación de información y mecanismos para reducir alucinaciones \cite{jill_watson,jill_watson_chatgpt}.
+
+Este trabajo es relevante porque representa uno de los ejemplos más conocidos de asistentes docentes virtuales en educación superior. Además, se ha utilizado en contextos reales de enseñanza y puede integrarse con plataformas LMS como Canvas o Blackboard.
+
+La principal diferencia con Chatbot UBU es el objetivo de uso. Jill Watson se orienta a la tutoría docente y a responder preguntas sobre contenidos de una asignatura. Chatbot UBU se centra en la interacción con Moodle como plataforma académica, permitiendo consultar tareas, cuestionarios, calendario, cursos o contenidos disponibles.
+
+\section{VTA-bot}
+
+VTA-bot es un asistente docente virtual para estudiantes universitarios, centrado inicialmente en un curso de programación Python. El sistema permite realizar consultas sobre contenidos y temas de la asignatura, con el objetivo de aumentar la participación y mejorar el apoyo al estudiante en entornos de educación en línea \cite{vtabot}.
+
+Este trabajo se relaciona con Chatbot UBU porque ambos utilizan una interfaz conversacional para apoyar a usuarios en un contexto educativo. Sin embargo, VTA-bot se centra en el aprendizaje de contenidos concretos de una materia, mientras que Chatbot UBU tiene un enfoque más amplio sobre la gestión de información académica disponible en Moodle.
+
+\section{UBUVoiceAssistant}
+
+UBUVoiceAssistant es un trabajo previo desarrollado en la Universidad de Burgos. Se trata de una aplicación de escritorio que utiliza el asistente de voz Mycroft para permitir que el usuario interactúe con una plataforma Moodle mediante comandos de voz o texto \cite{ubu_voice_assistant}.
+
+Este proyecto es especialmente relevante para Chatbot UBU porque aborda un problema cercano: facilitar la interacción con Moodle mediante una interfaz más natural que la navegación tradicional. Además, incorpora la voz como forma de interacción, aspecto que también está presente en Chatbot UBU.
+
+La diferencia principal está en la arquitectura y en la tecnología utilizada. UBUVoiceAssistant se apoya en Mycroft como asistente de voz, mientras que Chatbot UBU utiliza una aplicación de escritorio en Python con PyQt6, transcripción mediante Whisper y modelos de lenguaje a través de Ollama \cite{python312,pyqt6,whisper,ollama_docs}.
+
+Además, Chatbot UBU incorpora selección de asignaturas, selección múltiple de contexto, historial local, configuración visual, modo local/\textit{cloud} y una capa de generación de respuestas mediante modelos de lenguaje. Por tanto, Chatbot UBU puede entenderse como una evolución del enfoque de asistente para Moodle, adaptada a tecnologías actuales de modelos de lenguaje y a una interfaz gráfica propia.
+
+\section{UBUMonitor}
+
+UBUMonitor es otra herramienta relacionada con Moodle desarrollada en el contexto de la Universidad de Burgos. Aunque su objetivo principal no es actuar como asistente conversacional, resulta relevante porque trabaja con servicios web de Moodle y muestra una aproximación técnica al acceso a información académica mediante funciones de la plataforma \cite{ubumonitor_wsfunctions}.
+
+En el fichero de funciones de servicios web se recogen llamadas relacionadas con calendario, contenidos de cursos, cursos recientes, cursos por usuario, mensajes, información del sitio y calificaciones. Esto resulta importante porque muestra que Moodle ofrece una variedad amplia de funciones accesibles mediante servicios web, algunas de las cuales también son utilizadas o podrían ser utilizadas por Chatbot UBU.
+
+La diferencia principal es el objetivo de uso. UBUMonitor está orientado a la monitorización y explotación de información académica, mientras que Chatbot UBU se centra en ofrecer una experiencia conversacional para consultar información de Moodle mediante lenguaje natural, texto y voz.
+
+Este proyecto sirvió como referencia para comprender mejor el uso de servicios web de Moodle y la posibilidad de estructurar funciones disponibles de la plataforma en una aplicación externa.
+
+\section{Comparativa de soluciones}
+
+La Tabla~\ref{tab:comparativa-trabajos-relacionados} resume las principales diferencias entre los trabajos analizados y Chatbot UBU.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.8cm} p{3cm} X p{1.8cm}}
+\toprule
+\textbf{Solución} & \textbf{Enfoque} & \textbf{Diferencia principal con Chatbot UBU} & \textbf{Referencia} \\
+\midrule
+Moodle App & Aplicación móvil oficial de Moodle. & Mantiene una navegación tradicional por menús, sin interacción conversacional como elemento principal. & \cite{moodle_app,moodle_app_features} \\
+
+AI Chat Block & \textit{Plugin} de \textit{chatbot} integrado en Moodle. & Requiere instalación dentro de Moodle, mientras que Chatbot UBU funciona como aplicación externa. & \cite{ai_chat_block} \\
+
+CHATAI & Asistente educativo conectado con Moodle y WhatsApp. & Está orientado a una asignatura concreta, mientras que Chatbot UBU consulta información general del usuario en Moodle. & \cite{chatai} \\
+
+AI Teaching \& Learning Assistant & \textit{Plugin} Moodle con RAG para tutoría. & Se orienta a tutoría sobre materiales docentes; Chatbot UBU se centra en información operativa de Moodle. & \cite{ai_teaching_learning_moodle} \\
+
+Unimib Assistant & Asistente universitario basado en RAG. & Usa documentos y enlaces como base de conocimiento, no servicios web de Moodle. & \cite{unimib_assistant} \\
+
+BARKPLUG V.2 & Asistente para recursos universitarios. & Se orienta a recursos universitarios generales, no a información personal de Moodle. & \cite{barkplug} \\
+
+Jill Watson & Asistente docente virtual. & Responde dudas sobre contenidos de curso; Chatbot UBU consulta datos académicos de Moodle. & \cite{jill_watson,jill_watson_chatgpt} \\
+
+VTA-bot & Asistente para una asignatura concreta. & Está limitado a un curso de programación; Chatbot UBU es transversal a varios cursos Moodle. & \cite{vtabot} \\
+
+UBUVoiceAssistant & Aplicación externa de escritorio con voz. & Usa Mycroft para interactuar con Moodle mediante voz o texto; Chatbot UBU incorpora modelos de lenguaje, Whisper, Ollama y una interfaz renovada. & \cite{ubu_voice_assistant} \\
+
+UBUMonitor & Aplicación externa basada en servicios web Moodle. & Trabaja con servicios web de Moodle para monitorización; Chatbot UBU usa servicios web para una experiencia conversacional. & \cite{ubumonitor_wsfunctions} \\
+
+Chatbot UBU & Aplicación externa de escritorio con IA y voz. & Combina Moodle REST, lenguaje natural, voz, historial local, configuración, selección de asignaturas y modo local/\textit{cloud}. & Proyecto propio \\
+\bottomrule
+\end{tabularx}
+\caption{Comparativa entre trabajos relacionados y Chatbot UBU}
+\label{tab:comparativa-trabajos-relacionados}
+\end{table}
+
+\section{Conclusiones de la comparación}
+
+El análisis realizado muestra que existen soluciones relacionadas con la integración de inteligencia artificial en plataformas educativas, pero cada una aborda el problema desde una perspectiva diferente.
+
+Moodle App facilita el acceso móvil a Moodle, pero mantiene una navegación tradicional. AI Chat Block integra un \textit{chatbot} directamente dentro de Moodle, aunque depende de la instalación de un \textit{plugin} en la plataforma. CHATAI y AI Teaching \& Learning Assistant for Moodle están más orientados a la tutoría o apoyo al aprendizaje dentro de asignaturas concretas. Unimib Assistant y BARKPLUG V.2 se centran en responder preguntas sobre información universitaria general mediante RAG. Jill Watson y VTA-bot actúan como asistentes docentes para resolver dudas sobre contenidos de curso.
+
+Los trabajos previos UBUVoiceAssistant y UBUMonitor son especialmente relevantes porque se sitúan en el mismo contexto académico y también se relacionan con Moodle. UBUVoiceAssistant comparte el objetivo de facilitar la interacción con Moodle mediante voz o texto, mientras que UBUMonitor muestra un uso técnico de los servicios web de Moodle para acceder a información académica.
+
+Chatbot UBU se diferencia por combinar varios elementos en una aplicación de escritorio: conexión con Moodle mediante servicios web REST, consultas en lenguaje natural, entrada por voz, reproducción de respuestas, historial local, selección de asignaturas, configuración personalizada y posibilidad de utilizar modelos locales o modo \textit{cloud} mediante Ollama.
+
+La principal aportación del proyecto es proporcionar una capa conversacional externa a Moodle que permite acceder de forma más directa a información académica del usuario, sin sustituir la plataforma original ni requerir la instalación de un \textit{plugin} en Moodle.

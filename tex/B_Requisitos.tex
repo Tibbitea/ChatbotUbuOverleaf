@@ -1,0 +1,374 @@
+\apendice{Especificación de requisitos}
+
+Este apéndice recoge la especificación de requisitos de Chatbot UBU. El sistema tiene como finalidad facilitar la consulta de información académica disponible en una instancia Moodle mediante una interfaz conversacional. Aunque durante el desarrollo y las pruebas se ha trabajado principalmente con el rol de estudiante, el planteamiento general de la aplicación puede extenderse a otros usuarios de Moodle, siempre que los servicios web habilitados y los permisos asociados a cada cuenta lo permitan.
+
+La aplicación permite iniciar sesión en Moodle, obtener información académica mediante servicios web REST, realizar consultas por texto o voz, generar respuestas comprensibles mediante un modelo de lenguaje y conservar información local de uso, como historial de conversaciones y preferencias de configuración. Además, incorpora funcionalidades orientadas a mejorar la experiencia de usuario, como selección múltiple de asignaturas, reproducción de respuestas por voz, configuración del modelo local de Ollama, indicador del modelo activo y acceso al repositorio del proyecto.
+
+\section{Actores}
+
+En el sistema intervienen los siguientes actores principales:
+
+\begin{itemize}
+    \item \textbf{Usuario de Moodle}: persona que utiliza la aplicación para consultar información disponible en Moodle. En el alcance actual se ha validado principalmente con usuarios de tipo estudiante, pero el sistema podría adaptarse a otros perfiles, como profesorado o personal académico, en función de los permisos concedidos por Moodle.
+
+    \item \textbf{Moodle}: plataforma LMS que actúa como fuente de información académica. Proporciona datos sobre usuario conectado, cursos, contenidos, tareas, cuestionarios y eventos mediante servicios web \cite{moodle,moodle_webservices}.
+
+    \item \textbf{Servicios web de Moodle}: interfaz de comunicación que permite a la aplicación externa solicitar información a Moodle mediante llamadas REST autenticadas \cite{moodle_webservices,moodle_webservice_api}.
+
+    \item \textbf{Modelo de lenguaje}: componente encargado de interpretar la consulta del usuario y generar respuestas en lenguaje natural a partir de la información obtenida desde Moodle.
+
+    \item \textbf{Ollama}: herramienta utilizada para comunicar la aplicación con modelos de lenguaje en modo local o en modo \textit{cloud} \cite{ollama_docs,ollama_api}.
+
+    \item \textbf{Servicio de transcripción}: componente encargado de convertir la voz del usuario en texto antes de enviar la consulta al asistente. En el proyecto se utiliza Whisper para esta funcionalidad \cite{whisper}.
+
+    \item \textbf{Servicio de síntesis de voz}: componente encargado de reproducir mediante audio las respuestas generadas por el asistente.
+
+    \item \textbf{GitHub}: plataforma utilizada como repositorio remoto del proyecto y como punto de acceso al código fuente desde la propia aplicación \cite{github_docs}.
+\end{itemize}
+
+\section{Requisitos funcionales}
+
+Los requisitos funcionales describen las acciones principales que debe poder realizar el sistema.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{1.4cm} X p{2cm}}
+\toprule
+\textbf{ID} & \textbf{Descripción} & \textbf{Prioridad} \\
+\midrule
+RF1 & Permitir el inicio de sesión en una instancia Moodle mediante URL, usuario y contraseña. & Alta \\
+RF2 & Obtener información del usuario autenticado en Moodle. & Media \\
+RF3 & Consultar los cursos o asignaturas disponibles para el usuario conectado. & Alta \\
+RF4 & Permitir seleccionar una o varias asignaturas para contextualizar las consultas posteriores. & Alta \\
+RF5 & Permitir quitar una asignatura seleccionada o eliminar todos los filtros de asignatura para volver a un contexto general. & Media \\
+RF6 & Consultar contenidos y recursos disponibles en una o varias asignaturas. & Media \\
+RF7 & Consultar tareas disponibles o pendientes asociadas a los cursos del usuario. & Alta \\
+RF8 & Consultar cuestionarios asociados a los cursos del usuario. & Media \\
+RF9 & Consultar eventos del calendario académico. & Media \\
+RF10 & Generar respuestas en lenguaje natural basadas en información obtenida desde Moodle. & Alta \\
+RF11 & Permitir introducir consultas mediante texto. & Alta \\
+RF12 & Permitir introducir consultas mediante voz, transcribiendo el audio antes de enviar la pregunta. & Alta \\
+RF13 & Permitir revisar la transcripción de voz antes de enviar la consulta. & Media \\
+RF14 & Permitir reproducir mediante audio las respuestas del asistente. & Media \\
+RF15 & Permitir detener la reproducción de audio de una respuesta. & Media \\
+RF16 & Guardar localmente el historial de conversaciones del usuario. & Alta \\
+RF17 & Permitir cargar conversaciones recientes desde el historial local. & Media \\
+RF18 & Permitir fijar y eliminar conversaciones recientes. & Media \\
+RF19 & Permitir configurar preferencias de usuario, como idioma, tema visual, volumen, modo de fecha y fecha personalizada. & Media \\
+RF20 & Permitir asociar colores a las asignaturas para facilitar su identificación visual. & Baja \\
+RF21 & Permitir cambiar entre modo de inteligencia artificial local y modo \textit{cloud} mediante Ollama. & Media \\
+RF22 & Permitir configurar el modelo local de Ollama desde la interfaz cuando esté activo el modo local. & Media \\
+RF23 & Mostrar el modelo de inteligencia artificial activo en la barra superior de la aplicación. & Baja \\
+RF24 & Mostrar preguntas habituales o sugeridas para facilitar el inicio de una consulta. & Baja \\
+RF25 & Permitir buscar o filtrar asignaturas dentro del panel lateral. & Baja \\
+RF26 & Mantener la interfaz adaptada al tamaño de la ventana mediante panel lateral redimensionable y zonas con desplazamiento. & Media \\
+RF27 & Mostrar mensajes de error comprensibles ante problemas de conexión, autenticación, audio, configuración o comunicación con servicios externos. & Alta \\
+RF28 & Permitir acceder al repositorio del proyecto desde un botón de la interfaz. & Baja \\
+\bottomrule
+\end{tabularx}
+\caption{Requisitos funcionales}
+\label{tab:requisitos-funcionales}
+\end{table}
+
+\section{Requisitos no funcionales}
+
+Los requisitos no funcionales describen características generales de calidad, mantenimiento, seguridad, usabilidad y portabilidad del sistema.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{1.6cm} X}
+\toprule
+\textbf{ID} & \textbf{Descripción} \\
+\midrule
+RNF1 & La interfaz debe ser sencilla y comprensible para un usuario no técnico. \\
+RNF2 & El código debe organizarse de forma modular para facilitar su mantenimiento y evolución. \\
+RNF3 & Las credenciales y datos sensibles no deben incluirse directamente en el código fuente. \\
+RNF4 & La aplicación debe poder ejecutarse tanto desde código fuente como desde un ejecutable generado. \\
+RNF5 & El sistema debe gestionar errores de conexión, autenticación, audio, configuración y comunicación con servicios externos. \\
+RNF6 & Las respuestas mostradas al usuario no deben incluir detalles técnicos internos innecesarios. \\
+RNF7 & La configuración debe almacenarse externamente para permitir cambios sin modificar el código fuente. \\
+RNF8 & El historial y las preferencias deben persistir entre sesiones de uso. \\
+RNF9 & La aplicación debe poder distribuirse mediante un instalador de Windows. \\
+RNF10 & La interfaz debe adaptarse a distintos tamaños de ventana y evitar que los elementos se solapen o se corten. \\
+RNF11 & La aplicación debe diferenciar entre información obtenida de Moodle e información generada por el modelo de lenguaje. \\
+RNF12 & La aplicación debe evitar depender únicamente del historial local para responder consultas académicas actualizadas. \\
+RNF13 & El sistema debe permitir ampliar nuevas consultas a Moodle sin reescribir toda la aplicación. \\
+RNF14 & El sistema debe permitir cambiar el modelo de inteligencia artificial utilizado con el menor impacto posible sobre la interfaz. \\
+RNF15 & La aplicación debe utilizar mensajes y textos de interfaz adaptables a varios idiomas. \\
+RNF16 & La aplicación debe permitir trabajar con una o varias asignaturas seleccionadas sin mezclar el contexto de conversaciones anteriores. \\
+RNF17 & El modelo local configurado debe poder modificarse sin alterar el código fuente. \\
+RNF18 & La aplicación debe mantener separadas la interfaz gráfica, la conexión con Moodle, la lógica del asistente, las herramientas Moodle, el audio y la configuración. \\
+\bottomrule
+\end{tabularx}
+\caption{Requisitos no funcionales}
+\label{tab:requisitos-no-funcionales}
+\end{table}
+
+\section{Restricciones}
+
+El sistema presenta las siguientes restricciones:
+
+\begin{itemize}
+    \item es necesario disponer de credenciales válidas de Moodle;
+    \item la instancia Moodle debe tener habilitados los servicios web necesarios;
+    \item el usuario debe tener permisos suficientes para acceder a la información consultada;
+    \item para utilizar modelos locales o \textit{cloud} es necesario tener Ollama instalado;
+    \item para utilizar un modelo local, dicho modelo debe estar instalado previamente en Ollama;
+    \item para utilizar el modo \textit{cloud} de Ollama, la máquina debe estar previamente vinculada;
+    \item para utilizar la entrada por voz es necesario disponer de micrófono;
+    \item el instalador generado está orientado inicialmente a sistemas Windows;
+    \item la aplicación no modifica la instalación de Moodle ni requiere instalar \textit{plugins} en la plataforma;
+    \item el comportamiento del sistema depende de las funciones de servicios web disponibles en cada instancia Moodle;
+    \item la calidad de las respuestas generadas depende de la información recibida desde Moodle y del comportamiento del modelo de lenguaje configurado.
+\end{itemize}
+
+\section{Casos de uso}
+
+A partir de los requisitos anteriores se identifican los principales casos de uso del sistema. Estos casos representan las acciones más relevantes que puede realizar un usuario desde la aplicación.
+
+Como se muestra en la Figura~\ref{fig:diagrama_casos_uso}, el usuario puede iniciar sesión en Moodle, consultar información académica, seleccionar una o varias asignaturas, realizar consultas por texto o voz, escuchar respuestas, gestionar el historial, configurar preferencias, cambiar el modo de inteligencia artificial, configurar el modelo local y acceder al repositorio del proyecto.
+
+\imagen{diagrama_casos_uso}{Diagrama de casos de uso de Chatbot UBU}{0.85}
+
+\section{Descripción de casos de uso principales}
+
+A continuación se describen los casos de uso principales del sistema mediante una plantilla sencilla. Se incluyen los casos más representativos para comprender el funcionamiento esperado de la aplicación.
+
+\subsection{CU1. Iniciar sesión en Moodle}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Acceder a la aplicación utilizando credenciales válidas de Moodle. \\
+Precondiciones & El usuario dispone de URL de Moodle, nombre de usuario y contraseña. \\
+Flujo principal & El usuario introduce los datos de acceso, la aplicación solicita un \textit{token} a Moodle y, si la autenticación es correcta, se abre la ventana principal. \\
+Flujo alternativo & Si las credenciales son incorrectas o Moodle no responde, se muestra un mensaje de error. \\
+Postcondición & La aplicación queda conectada a Moodle con un usuario autenticado. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU1: iniciar sesión en Moodle}
+\label{tab:cu-login}
+\end{table}
+
+\subsection{CU2. Consultar cursos disponibles}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Obtener la lista de cursos o asignaturas disponibles para el usuario conectado. \\
+Precondiciones & El usuario ha iniciado sesión correctamente. \\
+Flujo principal & La aplicación consulta Moodle mediante servicios web y muestra las asignaturas disponibles en el panel lateral. \\
+Flujo alternativo & Si no se encuentran asignaturas o se produce un error de conexión, se muestra un mensaje informativo. \\
+Postcondición & El usuario puede visualizar sus cursos y seleccionarlos como contexto de consulta. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU2: consultar cursos disponibles}
+\label{tab:cu-cursos}
+\end{table}
+
+\subsection{CU3. Seleccionar asignaturas}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Definir una o varias asignaturas como contexto para las siguientes consultas. \\
+Precondiciones & La aplicación ha cargado correctamente las asignaturas del usuario. \\
+Flujo principal & El usuario selecciona una o varias asignaturas en el panel lateral. La aplicación marca visualmente las asignaturas y comunica al asistente la lista de cursos activos. \\
+Flujo alternativo & El usuario puede deseleccionar una asignatura o quitar todos los filtros para volver a realizar consultas generales. \\
+Postcondición & Las preguntas sobre tareas, contenidos, cuestionarios o fechas pueden interpretarse tomando las asignaturas seleccionadas como referencia. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU3: seleccionar asignaturas}
+\label{tab:cu-seleccionar-asignaturas}
+\end{table}
+
+\subsection{CU4. Realizar consulta por texto}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Formular una pregunta en lenguaje natural mediante texto. \\
+Precondiciones & El usuario ha iniciado sesión correctamente. \\
+Flujo principal & El usuario escribe una pregunta, la aplicación interpreta la consulta, obtiene datos de Moodle si es necesario y genera una respuesta en lenguaje natural. \\
+Flujo alternativo & Si la consulta no requiere datos de Moodle, el asistente puede responder de forma general. Si se produce un error, se muestra un mensaje comprensible. \\
+Postcondición & La respuesta se muestra en el chat y la conversación queda guardada localmente. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU4: realizar consulta por texto}
+\label{tab:cu-consulta-texto}
+\end{table}
+
+\subsection{CU5. Realizar consulta por voz}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Formular una pregunta utilizando la voz. \\
+Precondiciones & El usuario dispone de micrófono y la aplicación puede acceder al dispositivo de entrada de audio. \\
+Flujo principal & El usuario inicia la grabación, habla, detiene manualmente la grabación y la aplicación transcribe el audio a texto. El usuario revisa la transcripción antes de enviarla. \\
+Flujo alternativo & Si el audio es demasiado corto, no se detecta voz o se produce un error de transcripción, la aplicación muestra un mensaje informativo. \\
+Postcondición & La pregunta transcrita queda disponible en el campo de entrada para ser enviada. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU5: realizar consulta por voz}
+\label{tab:cu-consulta-voz}
+\end{table}
+
+\subsection{CU6. Consultar información académica}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Obtener información académica concreta desde Moodle. \\
+Precondiciones & El usuario ha iniciado sesión y Moodle tiene habilitados los servicios web necesarios. \\
+Flujo principal & El usuario pregunta por tareas, cuestionarios, contenidos o eventos. La aplicación consulta Moodle, prepara los datos obtenidos y solicita al modelo de lenguaje una respuesta clara. \\
+Flujo alternativo & Si hay una o varias asignaturas seleccionadas, la consulta se centra en ellas. Si no hay asignaturas seleccionadas, la consulta se realiza de forma general sobre los cursos disponibles. \\
+Postcondición & El usuario recibe una respuesta organizada con la información obtenida desde Moodle. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU6: consultar información académica}
+\label{tab:cu-informacion-academica}
+\end{table}
+
+\subsection{CU7. Configurar preferencias de usuario}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Personalizar el comportamiento y la apariencia de la aplicación. \\
+Precondiciones & La aplicación está abierta. \\
+Flujo principal & El usuario abre la configuración y modifica opciones como idioma, tema visual, volumen, modo de fecha, fecha personalizada o modelo local de Ollama. \\
+Flujo alternativo & Si el usuario cancela la configuración, no se aplican cambios. Si el modo activo es \textit{cloud}, el campo de modelo local aparece deshabilitado. \\
+Postcondición & Las preferencias seleccionadas se guardan localmente y se aplican en la interfaz. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU7: configurar preferencias de usuario}
+\label{tab:cu-configuracion}
+\end{table}
+
+\subsection{CU8. Consultar historial de conversaciones}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Recuperar conversaciones anteriores guardadas localmente. \\
+Precondiciones & Existen conversaciones previas almacenadas en el equipo. \\
+Flujo principal & El usuario selecciona una conversación reciente desde el panel lateral. La aplicación carga los mensajes guardados y los muestra en el chat. \\
+Flujo alternativo & El usuario puede fijar o eliminar conversaciones del historial. \\
+Postcondición & El usuario puede revisar una conversación anterior sin perder el historial local. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU8: consultar historial de conversaciones}
+\label{tab:cu-historial}
+\end{table}
+
+\subsection{CU9. Cambiar modo de inteligencia artificial}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Cambiar entre el modo local y el modo \textit{cloud} de inteligencia artificial. \\
+Precondiciones & Ollama está instalado y configurado en la máquina del usuario. \\
+Flujo principal & El usuario selecciona el modo de IA desde la interfaz. La aplicación actualiza el cliente de IA y muestra el modelo activo. \\
+Flujo alternativo & Si el modo seleccionado no está disponible o el modelo no responde, se muestra un mensaje de error. \\
+Postcondición & Las nuevas consultas se realizan utilizando el modo de IA seleccionado. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU9: cambiar modo de inteligencia artificial}
+\label{tab:cu-modo-ia}
+\end{table}
+
+\subsection{CU10. Abrir repositorio del proyecto}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\toprule
+\textbf{Elemento} & \textbf{Descripción} \\
+\midrule
+Actor principal & Usuario de Moodle. \\
+Objetivo & Acceder al repositorio del proyecto desde la aplicación. \\
+Precondiciones & La aplicación está abierta y el equipo dispone de navegador web. \\
+Flujo principal & El usuario pulsa el botón de GitHub y la aplicación abre el repositorio del proyecto en el navegador. \\
+Flujo alternativo & Si no se puede abrir el navegador, la aplicación no modifica el estado de la conversación. \\
+Postcondición & El usuario puede consultar el código fuente y la documentación asociada al proyecto. \\
+\bottomrule
+\end{tabularx}
+\caption{Caso de uso CU10: abrir repositorio del proyecto}
+\label{tab:cu-github}
+\end{table}
+
+\section{Trazabilidad entre requisitos y casos de uso}
+
+La siguiente tabla relaciona los requisitos funcionales principales con los casos de uso definidos.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2.5cm} X}
+\toprule
+\textbf{Caso de uso} & \textbf{Requisitos relacionados} \\
+\midrule
+CU1 & RF1, RF2, RF27 \\
+CU2 & RF3, RF25, RF26, RF27 \\
+CU3 & RF4, RF5, RF20 \\
+CU4 & RF10, RF11, RF16, RF27 \\
+CU5 & RF12, RF13, RF27 \\
+CU6 & RF6, RF7, RF8, RF9, RF10 \\
+CU7 & RF19, RF20, RF21, RF22 \\
+CU8 & RF16, RF17, RF18 \\
+CU9 & RF21, RF22, RF23, RF27 \\
+CU10 & RF28 \\
+\bottomrule
+\end{tabularx}
+\caption{Trazabilidad entre casos de uso y requisitos funcionales}
+\label{tab:trazabilidad-requisitos}
+\end{table}

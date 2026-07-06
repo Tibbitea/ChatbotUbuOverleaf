@@ -1,0 +1,17 @@
+\capitulo{1}{Introducción}
+
+Las plataformas de aprendizaje virtual se han convertido en una herramienta esencial dentro del ámbito universitario. Moodle permite centralizar materiales docentes, tareas, cuestionarios, avisos, calificaciones y eventos académicos. Sin embargo, aunque concentra una gran cantidad de información, el acceso a datos concretos no siempre resulta inmediato para el estudiante.
+
+En muchas ocasiones, una consulta sencilla implica navegar por varias asignaturas, secciones o menús. Este proyecto surge con el objetivo de explorar una forma más natural de interacción con Moodle mediante un asistente académico conversacional. La aplicación permite formular preguntas mediante texto o voz y obtener respuestas basadas en datos reales procedentes de Moodle.
+
+\section{Motivación}
+
+La motivación principal es mejorar la experiencia del estudiante al consultar información académica. En lugar de buscar manualmente una tarea o evento, el usuario puede preguntar directamente por sus cursos, entregas o próximas fechas. El asistente interpreta la consulta, obtiene los datos desde Moodle y genera una respuesta comprensible.
+
+La incorporación de entrada por voz acerca la aplicación al concepto de asistente virtual y hace el uso más cómodo. Además, el proyecto permite estudiar la integración de modelos de lenguaje con plataformas educativas reales, manteniendo una separación clara entre los datos académicos y la generación textual.
+
+\section{Contexto del proyecto}
+
+El trabajo se enmarca en el desarrollo de un asistente para consultas sobre Moodle, tomando como referencia la posibilidad de interactuar con UBUVirtual o con una instancia Moodle compatible. Durante el desarrollo se ha utilizado un entorno de pruebas basado en Moodle Sandbox, lo que permite validar la integración sin depender de un entorno de producción.
+
+La aplicación se ha desarrollado en Python, utilizando PyQt6 para la interfaz, servicios REST para Moodle, Ollama para los modelos de lenguaje y Whisper para la transcripción de audio.

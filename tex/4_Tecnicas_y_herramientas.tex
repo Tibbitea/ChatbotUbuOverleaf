@@ -1,0 +1,118 @@
+\capitulo{4}{Técnicas y herramientas}
+
+Este capítulo describe las principales técnicas y herramientas utilizadas durante el desarrollo de Chatbot UBU. El proyecto combina desarrollo de aplicaciones de escritorio, comunicación con servicios web REST, modelos de lenguaje, procesamiento de audio, persistencia local, control de versiones y generación de ejecutables.
+
+La elección de tecnologías se realizó buscando herramientas accesibles, compatibles con Python y adecuadas para un prototipo académico. También se tuvo en cuenta que la aplicación pudiera funcionar como herramienta externa a Moodle, sin necesidad de modificar la plataforma ni instalar \textit{plugins}. Esta decisión condicionó especialmente la integración con Moodle mediante servicios web REST y la separación entre la aplicación de escritorio y la plataforma educativa \cite{moodle_webservices,moodle_webservice_api}.
+
+\section{Criterios de selección de tecnologías}
+
+Las tecnologías seleccionadas debían permitir desarrollar una aplicación funcional en un tiempo limitado, facilitar la integración con servicios externos y mantener una arquitectura suficientemente modular para poder ampliar el proyecto. Python se eligió como lenguaje principal por su disponibilidad de librerías, su facilidad de uso y su adecuación para el desarrollo de prototipos y aplicaciones de escritorio \cite{python312}.
+
+También se valoró la posibilidad de distribuir la aplicación a usuarios finales sin exigirles la preparación manual de un entorno de desarrollo. Por este motivo, además de las herramientas de implementación, se incorporaron tecnologías relacionadas con el empaquetado y la instalación de la aplicación, como PyInstaller e Inno Setup \cite{pyinstaller,inno_setup}.
+
+\section{Python}
+
+Python se ha utilizado como lenguaje principal del proyecto. Su elección se debe a su facilidad de uso, a la disponibilidad de librerías para interfaces gráficas, comunicación HTTP, procesamiento de audio, gestión de archivos e integración con modelos de inteligencia artificial \cite{python312}.
+
+En Chatbot UBU, Python coordina los módulos principales de la aplicación. La lógica desarrollada en este lenguaje permite gestionar el inicio de sesión, la comunicación con Moodle, el historial de conversaciones, la interfaz gráfica, las llamadas al modelo de lenguaje, la grabación de audio, la transcripción, la reproducción de respuestas y el almacenamiento de configuración local.
+
+El uso de Python también ha facilitado el desarrollo incremental del prototipo. Durante el proyecto fue posible implementar una primera versión funcional, probarla y añadir progresivamente nuevas funcionalidades sin cambiar de tecnología principal.
+
+\section{PyQt6}
+
+PyQt6 se ha utilizado para construir la interfaz gráfica de escritorio. Esta biblioteca permite desarrollar ventanas, botones, cuadros de texto, paneles, menús, selectores y otros elementos visuales mediante Python, apoyándose en el entorno Qt \cite{pyqt6,qt_documentation}.
+
+En el proyecto, PyQt6 se emplea para construir la ventana de inicio de sesión, la ventana principal del asistente, la zona de conversación, el panel lateral de asignaturas, el historial de conversaciones recientes, el buscador de asignaturas, el menú de usuario, el diálogo de configuración, los controles de voz y el selector de modo de inteligencia artificial.
+
+Los estilos visuales se separaron en un archivo específico para evitar mezclar la lógica funcional con la apariencia de la aplicación. Esta separación facilita modificar temas, colores, tamaños y otros aspectos de la interfaz sin alterar el funcionamiento interno.
+
+\section{Integración con Moodle mediante API REST}
+
+La comunicación con Moodle se realiza mediante un cliente propio desarrollado en Python. Este cliente se encarga de solicitar el \textit{token} de autenticación y ejecutar llamadas a los servicios web REST habilitados en la plataforma. Moodle proporciona documentación específica sobre servicios web y funciones disponibles para aplicaciones externas \cite{moodle_webservices,moodle_webservice_api}.
+
+En el proyecto se han utilizado funciones de Moodle para obtener información del usuario conectado, cursos o asignaturas disponibles, contenidos de asignaturas, tareas, cuestionarios y eventos del calendario. Estas consultas permiten que Chatbot UBU responda con información procedente de Moodle, en lugar de depender exclusivamente de datos almacenados en el historial local.
+
+La información obtenida desde Moodle se limpia y simplifica antes de enviarse al modelo de lenguaje. Esta decisión evita pasar datos innecesarios al modelo y permite generar respuestas más claras para el usuario. Además, ayuda a mantener una separación entre la obtención de datos académicos y la generación de la respuesta en lenguaje natural.
+
+El uso de servicios web REST permite que Chatbot UBU funcione como una aplicación externa. Por tanto, no es necesario instalar un \textit{plugin} en Moodle ni modificar la plataforma. La aplicación se comunica con Moodle desde fuera, utilizando las funciones permitidas por los servicios web configurados y respetando los permisos asociados al usuario autenticado \cite{moodle_webservices,moodle_webservice_api}.
+
+\section{Ollama}
+
+Ollama se ha utilizado como herramienta de comunicación con modelos de lenguaje. Su documentación proporciona información sobre el uso general de la herramienta, la API disponible y la gestión de modelos locales o compatibles con servicios en la nube \cite{ollama_docs,ollama_api,ollama_models}.
+
+En Chatbot UBU, Ollama actúa como intermediario entre la aplicación y el modelo de lenguaje. La aplicación envía a Ollama el mensaje del usuario, las instrucciones del asistente y, cuando corresponde, el contexto obtenido desde Moodle. Esta arquitectura permite mantener una forma de comunicación común tanto para modelos locales como para modelos \textit{cloud}.
+
+En modo local, el modelo se ejecuta en el propio equipo del usuario. Esta opción permite trabajar con un modelo instalado en la máquina local, aunque requiere que el equipo tenga capacidad suficiente para ejecutarlo. Además, el modelo debe estar previamente disponible en Ollama, por lo que el usuario debe instalarlo antes de seleccionarlo desde la configuración de la aplicación \cite{ollama_docs,ollama_models}.
+
+En modo \textit{cloud}, la aplicación también se comunica con Ollama local, pero el acceso al modelo depende de que la máquina esté previamente vinculada. Este planteamiento evita almacenar una \textit{API key} dentro del código fuente o del archivo de configuración, ya que la autenticación queda gestionada por la instalación local de Ollama \cite{ollama_authentication}.
+
+\section{Modelo de lenguaje y \textit{prompts}}
+
+El asistente utiliza instrucciones, o \textit{prompts}, para controlar el comportamiento del modelo de lenguaje. Estas instrucciones indican al modelo cómo debe responder, qué restricciones debe respetar y cómo debe presentar la información obtenida desde Moodle.
+
+En el proyecto, los \textit{prompts} se diseñaron para que el modelo responda en el idioma configurado por el usuario, utilice la información obtenida desde Moodle cuando la consulta sea académica, evite inventar datos y oculte detalles técnicos internos. También se le indica que presente la información de forma clara, utilizando listas o apartados breves cuando la respuesta contenga varios elementos.
+
+Esta técnica permite utilizar el modelo como una capa de interpretación y redacción, no como fuente principal de datos. La información académica procede de Moodle y el modelo la transforma en una respuesta más natural para el usuario. Este enfoque es coherente con trabajos que integran asistentes conversacionales con fuentes de información académica para ofrecer respuestas más útiles y contextualizadas \cite{barkplug,ai_teaching_learning_moodle,unimib_assistant}.
+
+\section{Whisper y transcripción de voz}
+
+Whisper se ha utilizado para convertir la voz del usuario en texto. Esta funcionalidad permite que el usuario formule consultas habladas en lugar de escribirlas manualmente. Whisper es un sistema de reconocimiento automático del habla orientado a la transcripción de audio a texto \cite{whisper}.
+
+El flujo implementado permite que el usuario inicie la grabación desde la interfaz, formule la pregunta, detenga manualmente la grabación y revise la transcripción antes de enviarla. Esta decisión de diseño evita enviar automáticamente consultas mal transcritas y mantiene al usuario en control de la pregunta final.
+
+La transcripción por voz se plantea como una funcionalidad complementaria a la entrada por texto. De esta forma, el usuario puede elegir el modo de interacción que resulte más cómodo en cada momento, sin que la aplicación dependa exclusivamente de una entrada hablada.
+
+\section{Captura y reproducción de audio}
+
+Para capturar audio desde el micrófono se ha utilizado la librería \texttt{sounddevice}. Esta herramienta permite grabar la voz del usuario desde Python y generar un archivo temporal que posteriormente se utiliza para la transcripción \cite{sounddevice}.
+
+Además de la entrada por voz, la aplicación incorpora reproducción de respuestas mediante audio. Cada respuesta del asistente puede incluir un botón de altavoz que permite escuchar el texto generado. Si la reproducción está activa, el usuario puede detenerla desde la propia interfaz.
+
+El volumen de reproducción se configura desde el panel de ajustes, permitiendo adaptar la salida de audio a las preferencias del usuario. Esta funcionalidad se integra como un complemento de accesibilidad y comodidad, sin sustituir la interacción por texto.
+
+\section{Persistencia local}
+
+La aplicación utiliza archivos \textit{JSON} para almacenar información local. JSON es un formato ligero de intercambio de datos, legible y fácil de manipular desde Python \cite{json,python312}.
+
+En Chatbot UBU, la persistencia local se utiliza para guardar el historial de conversaciones, los mensajes del usuario, las respuestas del asistente, el idioma seleccionado, el tema visual, el volumen, la configuración de fecha, los colores asociados a asignaturas y otras preferencias de usuario.
+
+Esta persistencia permite conservar la configuración y el historial entre sesiones. No obstante, las consultas académicas no se responden únicamente a partir del historial, sino que la aplicación vuelve a consultar Moodle cuando necesita información actualizada. De este modo, el historial mejora la continuidad de uso, pero Moodle sigue actuando como fuente principal de información académica.
+
+\section{Git y GitHub}
+
+Git se ha utilizado como sistema de control de versiones. Esta herramienta permite registrar cambios, conservar versiones intermedias del proyecto y recuperar estados anteriores en caso de error \cite{git_docs}.
+
+GitHub se ha utilizado como repositorio remoto y como herramienta de seguimiento del proyecto. Durante el desarrollo se emplearon \textit{issues} para organizar tareas concretas, registrar mejoras pendientes, documentar cambios y preparar versiones publicables del proyecto \cite{github_docs}.
+
+El uso combinado de Git y GitHub permitió mantener una trazabilidad básica entre las funcionalidades implementadas y los cambios realizados en el código. Entre las tareas gestionadas se encuentran la refactorización de carpetas, la incorporación de voz, las mejoras de interfaz, la configuración de idioma y tema, los colores por asignatura, la selección múltiple de asignaturas, la configuración del modelo local de Ollama, la generación del ejecutable y la creación del instalador.
+
+\section{PyInstaller}
+
+PyInstaller se ha utilizado para generar un ejecutable de Windows a partir del código fuente. Esta herramienta permite empaquetar aplicaciones Python para que puedan ejecutarse sin iniciar manualmente el entorno de desarrollo \cite{pyinstaller}.
+
+Durante este proceso fue necesario adaptar rutas de recursos, iconos, archivos de configuración y almacenamiento local. En desarrollo, los archivos se encuentran en la estructura normal del proyecto, pero al generar un ejecutable algunas rutas cambian. Por ello se incorporaron funciones auxiliares para localizar recursos tanto en modo desarrollo como en modo empaquetado.
+
+La generación del ejecutable acerca el proyecto a un escenario de uso más realista, ya que permite probar la aplicación sin ejecutar directamente el código fuente desde un entorno de desarrollo.
+
+\section{Inno Setup}
+
+Inno Setup se ha utilizado para crear un instalador de Windows a partir del ejecutable generado. Esta herramienta facilita la distribución de aplicaciones en Windows, permitiendo copiar los archivos necesarios, crear accesos directos y preparar una instalación más cómoda para el usuario final \cite{inno_setup}.
+
+En el proyecto, el instalador permite distribuir Chatbot UBU de una forma más cercana a una aplicación final. El usuario no necesita clonar el repositorio ni ejecutar comandos de Python, sino que puede instalar la aplicación mediante un asistente tradicional de Windows.
+
+\section{Resumen de tecnologías utilizadas}
+
+Como síntesis de las herramientas descritas en este capítulo, la tabla \ref{tabla:tecnologias} recoge las tecnologías principales utilizadas en el proyecto y su función dentro de la aplicación.
+
+\tablaTFG{Tecnologías principales utilizadas}{p{3.7cm}X}{\textbf{Tecnología} & \textbf{Uso en el proyecto}\\}{
+Python \cite{python312} & Lenguaje principal para implementar la lógica de la aplicación, la interfaz, la conexión con Moodle, la integración con IA, el audio y la persistencia local.\\
+PyQt6 \cite{pyqt6,qt_documentation} & Construcción de la interfaz gráfica de escritorio, incluyendo ventana de inicio de sesión, ventana principal, panel lateral, configuración, botones y burbujas de conversación.\\
+Servicios web REST de Moodle \cite{moodle_webservices,moodle_webservice_api} & Obtención de información académica desde Moodle mediante llamadas HTTP autenticadas.\\
+Ollama \cite{ollama_docs,ollama_api,ollama_models} & Comunicación con modelos de lenguaje en modo local o modo \textit{cloud} mediante una instalación local.\\
+Whisper \cite{whisper} & Transcripción de audio a texto para permitir consultas mediante voz.\\
+\texttt{sounddevice} \cite{sounddevice} & Captura de audio desde el micrófono del usuario.\\
+Síntesis de voz & Reproducción de respuestas mediante audio desde la interfaz de la aplicación.\\
+Archivos \textit{JSON} \cite{json} & Almacenamiento local de conversaciones, preferencias, idioma, tema y colores asociados a asignaturas.\\
+PyInstaller \cite{pyinstaller} & Generación del ejecutable para Windows.\\
+Inno Setup \cite{inno_setup} & Creación del instalador de Windows.\\
+Git y GitHub \cite{git_docs,github_docs} & Control de versiones, repositorio remoto, gestión de \textit{issues}, seguimiento de cambios y publicación de versiones.\\}{tecnologias}

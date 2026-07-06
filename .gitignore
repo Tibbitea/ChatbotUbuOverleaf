@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+env/
+
+# Configuración sensible
+.env
+
+# Datos locales
+data/
+*.json
+
+# Build / ejecutables
+build/
+dist/
+*.spec
+installer_output/
+Output/
+
+# LaTeX auxiliares
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.log
+*.out
+*.run.xml
+*.toc
+*.lof
+*.lot
+*.synctex.gz
+*.fls
+*.fdb_latexmk
+
+# VS Code
+.vscode/
+
+# Sistema
+.DS_Store
+Thumbs.db
