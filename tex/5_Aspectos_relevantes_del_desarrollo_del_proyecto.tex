@@ -110,6 +110,18 @@ Este proceso obligó a revisar la gestión de rutas, iconos, recursos y archivos
 
 La generación del instalador permite que un usuario final pueda instalar la aplicación sin clonar el repositorio ni ejecutar comandos de Python. Esto acerca el prototipo a una forma de uso más realista y facilita su prueba fuera del entorno de desarrollo.
 
+\section{Documentación, problemas de compilación y segundo repositorio}
+
+Durante la fase final del proyecto también surgieron dificultades relacionadas con la documentación del Trabajo de Fin de Grado. La memoria y los anexos se elaboraron en \LaTeX{} siguiendo una plantilla compatible con la Universidad de Burgos. Inicialmente se trabajó con Overleaf por la facilidad que ofrece para editar documentos \LaTeX{} en línea y mantener una estructura organizada de capítulos, anexos, imágenes y bibliografía.
+
+Sin embargo, durante la revisión final aparecieron algunos problemas prácticos: diferencias entre la compilación local y la compilación en línea, gestión de archivos auxiliares, actualización incorrecta de índices, separación entre memoria y anexos, y errores derivados de la bibliografía con \texttt{biblatex} y \texttt{biber}. También fue necesario controlar que el índice de figuras y el índice de tablas reflejaran únicamente los elementos incluidos en cada documento.
+
+Para resolver estos problemas se optó finalmente por compilar la documentación en local mediante MiKTeX y Visual Studio Code, utilizando la extensión LaTeX Workshop. Esta solución permitió controlar mejor el proceso de compilación, borrar archivos auxiliares cuando era necesario y generar por separado los documentos \ruta{memoria.pdf} y \ruta{anexos.pdf}. El flujo de compilación utilizado fue \texttt{pdflatex}, \texttt{biber} y dos nuevas ejecuciones de \texttt{pdflatex}.
+
+Además, se decidió crear un segundo repositorio específico para la documentación en \LaTeX{}. Esta decisión se tomó para separar claramente el código de la aplicación y los archivos propios del desarrollo software de los documentos finales del TFG. El repositorio principal contiene la aplicación, sus módulos, recursos, dependencias, instalador y versiones del software. En cambio, el segundo repositorio contiene únicamente la memoria, los anexos, las imágenes utilizadas en la documentación y los archivos bibliográficos.
+
+Esta separación facilita la revisión por parte del tribunal, evita mezclar archivos generados por la aplicación con la documentación académica y permite mantener una estructura más limpia para los documentos que deben entregarse. También simplifica la generación independiente de \ruta{memoria.pdf} y \ruta{anexos.pdf}, tal como se requiere para la entrega final.
+
 \section{Conclusión}
 
 El desarrollo de Chatbot UBU ha consistido en una evolución progresiva desde una idea inicial de asistente para Moodle hacia una aplicación de escritorio modular, conectada a datos académicos reales y apoyada en modelos de lenguaje.

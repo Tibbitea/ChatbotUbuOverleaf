@@ -1,8 +1,10 @@
 \apendice{Especificación de requisitos}
 
-Este apéndice recoge la especificación de requisitos de Chatbot UBU. El sistema tiene como finalidad facilitar la consulta de información académica disponible en una instancia Moodle mediante una interfaz conversacional. Aunque durante el desarrollo y las pruebas se ha trabajado principalmente con el rol de estudiante, el planteamiento general de la aplicación puede extenderse a otros usuarios de Moodle, siempre que los servicios web habilitados y los permisos asociados a cada cuenta lo permitan.
+Este apéndice recoge la especificación de requisitos de Chatbot UBU. El sistema tiene como finalidad facilitar la consulta de información académica disponible en una instancia Moodle mediante una interfaz conversacional.
 
-La aplicación permite iniciar sesión en Moodle, obtener información académica mediante servicios web REST, realizar consultas por texto o voz, generar respuestas comprensibles mediante un modelo de lenguaje y conservar información local de uso, como historial de conversaciones y preferencias de configuración. Además, incorpora funcionalidades orientadas a mejorar la experiencia de usuario, como selección múltiple de asignaturas, reproducción de respuestas por voz, configuración del modelo local de Ollama, indicador del modelo activo y acceso al repositorio del proyecto.
+Aunque durante el desarrollo y las pruebas se ha trabajado principalmente con el rol de estudiante, el planteamiento general de la aplicación puede extenderse a otros usuarios de Moodle, siempre que los servicios web habilitados y los permisos asociados a cada cuenta lo permitan.
+
+La aplicación permite iniciar sesión en Moodle, obtener información académica mediante servicios web REST, realizar consultas por texto o voz, generar respuestas comprensibles mediante un modelo de lenguaje y conservar información local de uso, como historial de conversaciones y preferencias de configuración. Además, incorpora funcionalidades orientadas a mejorar la experiencia de usuario, como selección múltiple de asignaturas, reproducción de respuestas por voz, configuración del modelo local de Ollama e indicador del modelo activo.
 
 \section{Actores}
 
@@ -11,20 +13,14 @@ En el sistema intervienen los siguientes actores principales:
 \begin{itemize}
     \item \textbf{Usuario de Moodle}: persona que utiliza la aplicación para consultar información disponible en Moodle. En el alcance actual se ha validado principalmente con usuarios de tipo estudiante, pero el sistema podría adaptarse a otros perfiles, como profesorado o personal académico, en función de los permisos concedidos por Moodle.
 
-    \item \textbf{Moodle}: plataforma LMS que actúa como fuente de información académica. Proporciona datos sobre usuario conectado, cursos, contenidos, tareas, cuestionarios y eventos mediante servicios web \cite{moodle,moodle_webservices}.
+    \item \textbf{Moodle / API REST}: plataforma LMS que actúa como fuente de información académica. Proporciona datos sobre el usuario conectado, cursos, contenidos, tareas, cuestionarios y eventos mediante servicios web REST.
 
-    \item \textbf{Servicios web de Moodle}: interfaz de comunicación que permite a la aplicación externa solicitar información a Moodle mediante llamadas REST autenticadas \cite{moodle_webservices,moodle_webservice_api}.
+    \item \textbf{Ollama / modelo de lenguaje}: componente externo utilizado para generar respuestas en lenguaje natural a partir de la consulta del usuario, las instrucciones del asistente y la información obtenida desde Moodle.
 
-    \item \textbf{Modelo de lenguaje}: componente encargado de interpretar la consulta del usuario y generar respuestas en lenguaje natural a partir de la información obtenida desde Moodle.
-
-    \item \textbf{Ollama}: herramienta utilizada para comunicar la aplicación con modelos de lenguaje en modo local o en modo \textit{cloud} \cite{ollama_docs,ollama_api}.
-
-    \item \textbf{Servicio de transcripción}: componente encargado de convertir la voz del usuario en texto antes de enviar la consulta al asistente. En el proyecto se utiliza Whisper para esta funcionalidad \cite{whisper}.
-
-    \item \textbf{Servicio de síntesis de voz}: componente encargado de reproducir mediante audio las respuestas generadas por el asistente.
-
-    \item \textbf{GitHub}: plataforma utilizada como repositorio remoto del proyecto y como punto de acceso al código fuente desde la propia aplicación \cite{github_docs}.
+    \item \textbf{Servicio de voz}: conjunto de funcionalidades relacionadas con la entrada y salida por voz. Incluye la transcripción de audio a texto y la reproducción de respuestas mediante audio.
 \end{itemize}
+
+GitHub se ha utilizado durante el desarrollo como plataforma de control de versiones y seguimiento del proyecto, pero no se considera actor funcional del sistema desde el punto de vista de los requisitos de usuario.
 
 \section{Requisitos funcionales}
 
@@ -32,8 +28,7 @@ Los requisitos funcionales describen las acciones principales que debe poder rea
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{1.4cm} X p{2cm}}
+\begin{tabularx}{\textwidth}{p{0.12\textwidth}X p{0.16\textwidth}}
 \toprule
 \textbf{ID} & \textbf{Descripción} & \textbf{Prioridad} \\
 \midrule
@@ -64,11 +59,10 @@ RF24 & Mostrar preguntas habituales o sugeridas para facilitar el inicio de una 
 RF25 & Permitir buscar o filtrar asignaturas dentro del panel lateral. & Baja \\
 RF26 & Mantener la interfaz adaptada al tamaño de la ventana mediante panel lateral redimensionable y zonas con desplazamiento. & Media \\
 RF27 & Mostrar mensajes de error comprensibles ante problemas de conexión, autenticación, audio, configuración o comunicación con servicios externos. & Alta \\
-RF28 & Permitir acceder al repositorio del proyecto desde un botón de la interfaz. & Baja \\
 \bottomrule
 \end{tabularx}
 \caption{Requisitos funcionales}
-\label{tab:requisitos-funcionales}
+\label{tabla:requisitos_funcionales}
 \end{table}
 
 \section{Requisitos no funcionales}
@@ -77,8 +71,7 @@ Los requisitos no funcionales describen características generales de calidad, m
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{1.6cm} X}
+\begin{tabularx}{\textwidth}{p{0.12\textwidth}X}
 \toprule
 \textbf{ID} & \textbf{Descripción} \\
 \midrule
@@ -103,7 +96,7 @@ RNF18 & La aplicación debe mantener separadas la interfaz gráfica, la conexió
 \bottomrule
 \end{tabularx}
 \caption{Requisitos no funcionales}
-\label{tab:requisitos-no-funcionales}
+\label{tabla:requisitos_no_funcionales}
 \end{table}
 
 \section{Restricciones}
@@ -119,7 +112,7 @@ El sistema presenta las siguientes restricciones:
     \item para utilizar el modo \textit{cloud} de Ollama, la máquina debe estar previamente vinculada;
     \item para utilizar la entrada por voz es necesario disponer de micrófono;
     \item el instalador generado está orientado inicialmente a sistemas Windows;
-    \item la aplicación no modifica la instalación de Moodle ni requiere instalar \textit{plugins} en la plataforma;
+    \item la aplicación no modifica la instalación de Moodle ni requiere instalar plugins en la plataforma;
     \item el comportamiento del sistema depende de las funciones de servicios web disponibles en cada instancia Moodle;
     \item la calidad de las respuestas generadas depende de la información recibida desde Moodle y del comportamiento del modelo de lenguaje configurado.
 \end{itemize}
@@ -128,7 +121,7 @@ El sistema presenta las siguientes restricciones:
 
 A partir de los requisitos anteriores se identifican los principales casos de uso del sistema. Estos casos representan las acciones más relevantes que puede realizar un usuario desde la aplicación.
 
-Como se muestra en la Figura~\ref{fig:diagrama_casos_uso}, el usuario puede iniciar sesión en Moodle, consultar información académica, seleccionar una o varias asignaturas, realizar consultas por texto o voz, escuchar respuestas, gestionar el historial, configurar preferencias, cambiar el modo de inteligencia artificial, configurar el modelo local y acceder al repositorio del proyecto.
+Como se muestra en la Figura~\ref{fig:diagrama_casos_uso}, el usuario puede iniciar sesión en Moodle, consultar información académica, seleccionar una o varias asignaturas, realizar consultas por texto o voz, escuchar respuestas, gestionar el historial, configurar preferencias y cambiar el modo de inteligencia artificial.
 
 \imagen{diagrama_casos_uso}{Diagrama de casos de uso de Chatbot UBU}{0.85}
 
@@ -136,33 +129,31 @@ Como se muestra en la Figura~\ref{fig:diagrama_casos_uso}, el usuario puede inic
 
 A continuación se describen los casos de uso principales del sistema mediante una plantilla sencilla. Se incluyen los casos más representativos para comprender el funcionamiento esperado de la aplicación.
 
-\subsection{CU1. Iniciar sesión en Moodle}
+\subsection*{CU1. Iniciar sesión en Moodle}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
 Actor principal & Usuario de Moodle. \\
 Objetivo & Acceder a la aplicación utilizando credenciales válidas de Moodle. \\
 Precondiciones & El usuario dispone de URL de Moodle, nombre de usuario y contraseña. \\
-Flujo principal & El usuario introduce los datos de acceso, la aplicación solicita un \textit{token} a Moodle y, si la autenticación es correcta, se abre la ventana principal. \\
+Flujo principal & El usuario introduce los datos de acceso, la aplicación solicita un token a Moodle y, si la autenticación es correcta, se abre la ventana principal. \\
 Flujo alternativo & Si las credenciales son incorrectas o Moodle no responde, se muestra un mensaje de error. \\
 Postcondición & La aplicación queda conectada a Moodle con un usuario autenticado. \\
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU1: iniciar sesión en Moodle}
-\label{tab:cu-login}
+\label{tabla:cu1_iniciar_sesion}
 \end{table}
 
-\subsection{CU2. Consultar cursos disponibles}
+\subsection*{CU2. Consultar cursos disponibles}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -175,15 +166,14 @@ Postcondición & El usuario puede visualizar sus cursos y seleccionarlos como co
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU2: consultar cursos disponibles}
-\label{tab:cu-cursos}
+\label{tabla:cu2_consultar_cursos}
 \end{table}
 
-\subsection{CU3. Seleccionar asignaturas}
+\subsection*{CU3. Seleccionar asignaturas}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -196,15 +186,14 @@ Postcondición & Las preguntas sobre tareas, contenidos, cuestionarios o fechas 
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU3: seleccionar asignaturas}
-\label{tab:cu-seleccionar-asignaturas}
+\label{tabla:cu3_seleccionar_asignaturas}
 \end{table}
 
-\subsection{CU4. Realizar consulta por texto}
+\subsection*{CU4. Realizar consulta por texto}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -217,15 +206,14 @@ Postcondición & La respuesta se muestra en el chat y la conversación queda gua
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU4: realizar consulta por texto}
-\label{tab:cu-consulta-texto}
+\label{tabla:cu4_consulta_texto}
 \end{table}
 
-\subsection{CU5. Realizar consulta por voz}
+\subsection*{CU5. Realizar consulta por voz}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -238,15 +226,14 @@ Postcondición & La pregunta transcrita queda disponible en el campo de entrada 
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU5: realizar consulta por voz}
-\label{tab:cu-consulta-voz}
+\label{tabla:cu5_consulta_voz}
 \end{table}
 
-\subsection{CU6. Consultar información académica}
+\subsection*{CU6. Consultar información académica}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -259,15 +246,14 @@ Postcondición & El usuario recibe una respuesta organizada con la información 
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU6: consultar información académica}
-\label{tab:cu-informacion-academica}
+\label{tabla:cu6_consultar_informacion}
 \end{table}
 
-\subsection{CU7. Configurar preferencias de usuario}
+\subsection*{CU7. Configurar preferencias de usuario}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -280,15 +266,14 @@ Postcondición & Las preferencias seleccionadas se guardan localmente y se aplic
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU7: configurar preferencias de usuario}
-\label{tab:cu-configuracion}
+\label{tabla:cu7_configurar_preferencias}
 \end{table}
 
-\subsection{CU8. Consultar historial de conversaciones}
+\subsection*{CU8. Consultar historial de conversaciones}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -301,15 +286,14 @@ Postcondición & El usuario puede revisar una conversación anterior sin perder 
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU8: consultar historial de conversaciones}
-\label{tab:cu-historial}
+\label{tabla:cu8_historial}
 \end{table}
 
-\subsection{CU9. Cambiar modo de inteligencia artificial}
+\subsection*{CU9. Cambiar modo de inteligencia artificial}
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
 \toprule
 \textbf{Elemento} & \textbf{Descripción} \\
 \midrule
@@ -322,28 +306,7 @@ Postcondición & Las nuevas consultas se realizan utilizando el modo de IA selec
 \bottomrule
 \end{tabularx}
 \caption{Caso de uso CU9: cambiar modo de inteligencia artificial}
-\label{tab:cu-modo-ia}
-\end{table}
-
-\subsection{CU10. Abrir repositorio del proyecto}
-
-\begin{table}[H]
-\centering
-\small
-\begin{tabularx}{\textwidth}{p{3.5cm} X}
-\toprule
-\textbf{Elemento} & \textbf{Descripción} \\
-\midrule
-Actor principal & Usuario de Moodle. \\
-Objetivo & Acceder al repositorio del proyecto desde la aplicación. \\
-Precondiciones & La aplicación está abierta y el equipo dispone de navegador web. \\
-Flujo principal & El usuario pulsa el botón de GitHub y la aplicación abre el repositorio del proyecto en el navegador. \\
-Flujo alternativo & Si no se puede abrir el navegador, la aplicación no modifica el estado de la conversación. \\
-Postcondición & El usuario puede consultar el código fuente y la documentación asociada al proyecto. \\
-\bottomrule
-\end{tabularx}
-\caption{Caso de uso CU10: abrir repositorio del proyecto}
-\label{tab:cu-github}
+\label{tabla:cu9_cambiar_modo_ia}
 \end{table}
 
 \section{Trazabilidad entre requisitos y casos de uso}
@@ -352,8 +315,7 @@ La siguiente tabla relaciona los requisitos funcionales principales con los caso
 
 \begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{2.5cm} X}
+\begin{tabularx}{\textwidth}{p{0.25\textwidth}X}
 \toprule
 \textbf{Caso de uso} & \textbf{Requisitos relacionados} \\
 \midrule
@@ -366,9 +328,8 @@ CU6 & RF6, RF7, RF8, RF9, RF10 \\
 CU7 & RF19, RF20, RF21, RF22 \\
 CU8 & RF16, RF17, RF18 \\
 CU9 & RF21, RF22, RF23, RF27 \\
-CU10 & RF28 \\
 \bottomrule
 \end{tabularx}
 \caption{Trazabilidad entre casos de uso y requisitos funcionales}
-\label{tab:trazabilidad-requisitos}
+\label{tabla:trazabilidad_requisitos_casos_uso}
 \end{table}

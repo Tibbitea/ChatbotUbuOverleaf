@@ -120,15 +120,15 @@ En el ejecutable, la persistencia se guarda en una ruta estable del sistema, com
 
 \section{Flujo de una consulta}
 
-El flujo de una consulta se muestra en la Figura~\ref{fig:diagrama_secuencia_consulta}. El usuario escribe una pregunta en la interfaz, la aplicación la muestra en el chat y la envía al asistente académico. El asistente analiza la intención y determina si necesita información de Moodle.
+El flujo de una consulta describe cómo se procesa una pregunta desde que el usuario la introduce en la interfaz hasta que el asistente genera una respuesta. El usuario introduce una pregunta en la interfaz gráfica y la aplicación la envía al asistente académico junto con el contexto disponible, como las asignaturas seleccionadas y la configuración activa.
 
-\imagen{diagrama_secuencia_consulta}{Diagrama de secuencia de una consulta en Chatbot UBU}{0.85}
+El asistente académico centraliza la decisión sobre cómo procesar la consulta. Para ello combina la información de contexto de la aplicación con la interpretación de la pregunta. Si la consulta se corresponde con una intención académica conocida, como cursos, tareas, cuestionarios, contenidos o calendario, el asistente ejecuta la herramienta Moodle correspondiente. Si la consulta no requiere datos académicos, puede responderse de forma general mediante el modelo de lenguaje.
 
-Si la consulta requiere datos académicos, el asistente solicita la información a las herramientas Moodle. Estas utilizan el cliente Moodle para ejecutar la petición REST correspondiente. Moodle devuelve los datos, el cliente los procesa y las herramientas los simplifican antes de entregarlos al asistente.
+Cuando la consulta requiere información de Moodle, el asistente solicita los datos a las herramientas Moodle. Estas utilizan el cliente Moodle para ejecutar la petición REST correspondiente. Moodle devuelve los datos, el cliente los procesa y las herramientas los simplifican antes de entregarlos de nuevo al asistente.
 
-A continuación, el asistente envía al cliente de IA la pregunta del usuario, el contexto disponible y los datos obtenidos. El cliente de IA se comunica con Ollama y recibe la respuesta generada por el modelo. Finalmente, la respuesta se muestra en el chat y la conversación se guarda localmente en JSON.
+A continuación, el asistente envía al cliente de inteligencia artificial la pregunta del usuario, el contexto disponible y los datos obtenidos desde Moodle. El cliente de inteligencia artificial se comunica con Ollama y recibe una respuesta generada en lenguaje natural. Finalmente, la respuesta se muestra en el chat y la conversación se guarda localmente en archivos JSON.
 
-Este diseño permite separar tres responsabilidades: obtener datos académicos, generar una respuesta comprensible y presentar el resultado al usuario.
+Este diseño permite separar tres responsabilidades: decidir cómo procesar la consulta, obtener datos académicos desde Moodle cuando son necesarios y generar una respuesta comprensible para el usuario.
 
 \section{Flujo principal de la aplicación}
 

@@ -86,6 +86,16 @@ GitHub se ha utilizado como repositorio remoto y como herramienta de seguimiento
 
 El uso combinado de Git y GitHub permitió mantener una trazabilidad básica entre las funcionalidades implementadas y los cambios realizados en el código. Entre las tareas gestionadas se encuentran la refactorización de carpetas, la incorporación de voz, las mejoras de interfaz, la configuración de idioma y tema, los colores por asignatura, la selección múltiple de asignaturas, la configuración del modelo local de Ollama, la generación del ejecutable y la creación del instalador.
 
+\section{\LaTeX{}, Overleaf, MiKTeX y Visual Studio Code}
+
+La documentación del Trabajo de Fin de Grado se ha elaborado en \LaTeX{}, utilizando una estructura separada en capítulos, anexos, imágenes y archivos bibliográficos. Esta elección permite mantener una maquetación profesional, generar índices automáticos, gestionar citas bibliográficas y separar el contenido del formato del documento.
+
+Durante el desarrollo de la memoria se utilizó inicialmente Overleaf como entorno de edición en línea. Esta herramienta facilitó la escritura inicial y la organización del documento. Sin embargo, en la fase final se detectaron problemas relacionados con la compilación, la actualización de índices, la bibliografía y la separación entre memoria y anexos.
+
+Para tener mayor control sobre el proceso de compilación, se pasó a trabajar localmente con MiKTeX y Visual Studio Code. MiKTeX proporciona las herramientas necesarias para compilar documentos \LaTeX{} en Windows, mientras que Visual Studio Code, junto con la extensión LaTeX Workshop, permitió editar los archivos del proyecto, ejecutar recetas de compilación y revisar errores de forma más directa.
+
+Finalmente, la documentación se organizó en dos documentos principales: \ruta{memoria.tex}, utilizado para generar \ruta{memoria.pdf}, y \ruta{anexos.tex}, utilizado para generar \ruta{anexos.pdf}. Esta separación permitió ajustarse mejor al formato de entrega y mantener los anexos como documentación complementaria.
+
 \section{PyInstaller}
 
 PyInstaller se ha utilizado para generar un ejecutable de Windows a partir del código fuente. Esta herramienta permite empaquetar aplicaciones Python para que puedan ejecutarse sin iniciar manualmente el entorno de desarrollo \cite{pyinstaller}.
@@ -102,17 +112,53 @@ En el proyecto, el instalador permite distribuir Chatbot UBU de una forma más c
 
 \section{Resumen de tecnologías utilizadas}
 
-Como síntesis de las herramientas descritas en este capítulo, la tabla \ref{tabla:tecnologias} recoge las tecnologías principales utilizadas en el proyecto y su función dentro de la aplicación.
+Como síntesis de las herramientas descritas en este capítulo, la Tabla~\ref{tabla:tecnologias_principales} recoge las tecnologías principales utilizadas en el proyecto y su función dentro de la aplicación.
 
-\tablaTFG{Tecnologías principales utilizadas}{p{3.7cm}X}{\textbf{Tecnología} & \textbf{Uso en el proyecto}\\}{
-Python \cite{python312} & Lenguaje principal para implementar la lógica de la aplicación, la interfaz, la conexión con Moodle, la integración con IA, el audio y la persistencia local.\\
-PyQt6 \cite{pyqt6,qt_documentation} & Construcción de la interfaz gráfica de escritorio, incluyendo ventana de inicio de sesión, ventana principal, panel lateral, configuración, botones y burbujas de conversación.\\
-Servicios web REST de Moodle \cite{moodle_webservices,moodle_webservice_api} & Obtención de información académica desde Moodle mediante llamadas HTTP autenticadas.\\
-Ollama \cite{ollama_docs,ollama_api,ollama_models} & Comunicación con modelos de lenguaje en modo local o modo \textit{cloud} mediante una instalación local.\\
-Whisper \cite{whisper} & Transcripción de audio a texto para permitir consultas mediante voz.\\
-\texttt{sounddevice} \cite{sounddevice} & Captura de audio desde el micrófono del usuario.\\
-Síntesis de voz & Reproducción de respuestas mediante audio desde la interfaz de la aplicación.\\
-Archivos \textit{JSON} \cite{json} & Almacenamiento local de conversaciones, preferencias, idioma, tema y colores asociados a asignaturas.\\
-PyInstaller \cite{pyinstaller} & Generación del ejecutable para Windows.\\
-Inno Setup \cite{inno_setup} & Creación del instalador de Windows.\\
-Git y GitHub \cite{git_docs,github_docs} & Control de versiones, repositorio remoto, gestión de \textit{issues}, seguimiento de cambios y publicación de versiones.\\}{tecnologias}
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{0.28\textwidth}X}
+\toprule
+\textbf{Tecnología} & \textbf{Uso en el proyecto} \\
+\midrule
+Python~\cite{python312} &
+Lenguaje principal para implementar la lógica de la aplicación, la interfaz, la conexión con Moodle, la integración con IA, el audio y la persistencia local. \\
+
+PyQt6~\cite{pyqt6,qt_documentation} &
+Construcción de la interfaz gráfica de escritorio, incluyendo ventana de inicio de sesión, ventana principal, panel lateral, configuración, botones y burbujas de conversación. \\
+
+Servicios web REST de Moodle~\cite{moodle_webservices,moodle_webservice_api} &
+Obtención de información académica desde Moodle mediante llamadas HTTP autenticadas. \\
+
+Ollama~\cite{ollama_docs,ollama_api,ollama_models} &
+Comunicación con modelos de lenguaje en modo local o modo cloud mediante una instalación local. \\
+
+Whisper~\cite{whisper} &
+Transcripción de audio a texto para permitir consultas mediante voz. \\
+
+sounddevice~\cite{sounddevice} &
+Captura de audio desde el micrófono del usuario. \\
+
+Síntesis de voz &
+Reproducción de respuestas mediante audio desde la interfaz de la aplicación. \\
+
+Archivos JSON~\cite{json} &
+Almacenamiento local de conversaciones, preferencias, idioma, tema y colores asociados a asignaturas. \\
+
+PyInstaller~\cite{pyinstaller} &
+Generación del ejecutable para Windows. \\
+
+Inno Setup~\cite{inno_setup} &
+Creación del instalador de Windows. \\
+
+Git y GitHub~\cite{git_docs,github_docs} &
+Control de versiones, repositorio remoto, gestión de issues, seguimiento de cambios y publicación de versiones. \\
+
+\LaTeX{}, Overleaf, MiKTeX y Visual Studio Code &
+Redacción, maquetación, compilación y organización de la memoria y los anexos del Trabajo de Fin de Grado. \\
+
+\bottomrule
+\end{tabularx}
+\caption{Tecnologías principales utilizadas}
+\label{tabla:tecnologias_principales}
+\end{table}
