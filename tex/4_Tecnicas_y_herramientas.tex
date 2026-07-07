@@ -46,21 +46,21 @@ En modo local, el modelo se ejecuta en el propio equipo del usuario. Esta opció
 
 En modo \textit{cloud}, la aplicación también se comunica con Ollama local, pero el acceso al modelo depende de que la máquina esté previamente vinculada. Este planteamiento evita almacenar una \textit{API key} dentro del código fuente o del archivo de configuración, ya que la autenticación queda gestionada por la instalación local de Ollama \cite{ollama_authentication}.
 
-\section{Modelo de lenguaje y \textit{prompts}}
+\section{Indicaciones y \textit{prompts} del asistente}
 
-El asistente utiliza instrucciones, o \textit{prompts}, para controlar el comportamiento del modelo de lenguaje. Estas instrucciones indican al modelo cómo debe responder, qué restricciones debe respetar y cómo debe presentar la información obtenida desde Moodle.
+Las indicaciones, o \textit{prompts}, se han utilizado para controlar el comportamiento del asistente y adaptar las respuestas generadas al contexto de la aplicación. En lugar de enviar únicamente la pregunta del usuario al modelo, Chatbot UBU construye un mensaje que incluye instrucciones sobre el idioma, el formato esperado, el uso de la información obtenida desde Moodle y las restricciones que debe respetar la respuesta.
 
-En el proyecto, los \textit{prompts} se diseñaron para que el modelo responda en el idioma configurado por el usuario, utilice la información obtenida desde Moodle cuando la consulta sea académica, evite inventar datos y oculte detalles técnicos internos. También se le indica que presente la información de forma clara, utilizando listas o apartados breves cuando la respuesta contenga varios elementos.
+En el proyecto, los \textit{prompts} se diseñaron para que el asistente respondiera en el idioma configurado por el usuario, utilizara los datos académicos procedentes de Moodle cuando la consulta lo requiriera y evitara inventar información no disponible. También se añadieron indicaciones para ocultar detalles técnicos internos y presentar las respuestas de forma clara, utilizando listas o apartados breves cuando hubiera varios elementos.
 
-Esta técnica permite utilizar el modelo como una capa de interpretación y redacción, no como fuente principal de datos. La información académica procede de Moodle y el modelo la transforma en una respuesta más natural para el usuario. Este enfoque es coherente con trabajos que integran asistentes conversacionales con fuentes de información académica para ofrecer respuestas más útiles y contextualizadas \cite{barkplug,ai_teaching_learning_moodle,unimib_assistant}.
+Esta decisión permite separar el comportamiento conversacional del asistente de la obtención de datos académicos. Moodle actúa como fuente de información, mientras que las indicaciones permiten orientar al modelo para transformar esos datos en una respuesta comprensible para el usuario. De esta forma, los \textit{prompts} funcionan como una capa de control entre la lógica interna de la aplicación y la respuesta final mostrada en la interfaz.
 
 \section{Whisper y transcripción de voz}
 
-Whisper se ha utilizado para convertir la voz del usuario en texto. Esta funcionalidad permite que el usuario formule consultas habladas en lugar de escribirlas manualmente. Whisper es un sistema de reconocimiento automático del habla orientado a la transcripción de audio a texto \cite{whisper}.
+Whisper se ha utilizado como solución tecnológica para implementar la funcionalidad de reconocimiento automático del habla en Chatbot UBU. Su función dentro de la aplicación es convertir el audio grabado por el usuario en texto, de forma que una consulta hablada pueda procesarse posteriormente igual que una consulta escrita \cite{whisper}.
 
 El flujo implementado permite que el usuario inicie la grabación desde la interfaz, formule la pregunta, detenga manualmente la grabación y revise la transcripción antes de enviarla. Esta decisión de diseño evita enviar automáticamente consultas mal transcritas y mantiene al usuario en control de la pregunta final.
 
-La transcripción por voz se plantea como una funcionalidad complementaria a la entrada por texto. De esta forma, el usuario puede elegir el modo de interacción que resulte más cómodo en cada momento, sin que la aplicación dependa exclusivamente de una entrada hablada.
+La transcripción por voz se integra como una funcionalidad complementaria a la entrada por texto. De esta forma, el usuario puede elegir el modo de interacción que resulte más cómodo en cada momento, sin que la aplicación dependa exclusivamente de una entrada hablada.
 
 \section{Captura y reproducción de audio}
 

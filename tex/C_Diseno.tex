@@ -18,7 +18,15 @@ El modelo de lenguaje se utiliza como una capa de interpretación y redacción. 
 
 Como se muestra en la Figura~\ref{fig:diagrama_componentes}, la aplicación se divide en componentes conectados entre sí. La interfaz gráfica actúa como punto de entrada para el usuario y se comunica con el asistente académico, los servicios de audio, la configuración y la persistencia local. El asistente utiliza las herramientas Moodle para obtener datos académicos y el cliente de inteligencia artificial para generar respuestas mediante Ollama.
 
-\imagen{diagrama_componentes}{Diagrama de componentes de Chatbot UBU}{0.85}
+\imagen{diagrama_componentes}{Diagrama de componentes de Chatbot UBU}{0.95}
+
+El diagrama de componentes representa la organización estática principal de la aplicación. En él se distinguen los módulos internos de Chatbot UBU y los servicios externos con los que se comunica, como Moodle, Ollama, Whisper y los archivos JSON locales.
+
+Además de la arquitectura por componentes, la Figura~\ref{fig:diagrama_clases} muestra un diagrama de clases simplificado con las clases y módulos principales del sistema.
+
+\imagen{diagrama_clases}{Diagrama de clases simplificado de Chatbot UBU}{0.95}
+
+El diagrama de clases simplificado no pretende recoger todos los detalles de implementación, sino representar las responsabilidades principales y las relaciones entre la interfaz gráfica, el asistente académico, la conexión con Moodle, el cliente de inteligencia artificial, los servicios de audio y la persistencia local.
 
 La Tabla~\ref{tab:componentes-diseno} resume los componentes principales del sistema y su función dentro de la aplicación.
 
@@ -67,6 +75,8 @@ El panel lateral permite consultar las asignaturas disponibles, buscar asignatur
 La zona central de la interfaz contiene el chat. Los mensajes del usuario y del asistente se muestran mediante burbujas diferenciadas. Las respuestas del asistente pueden incluir un botón de reproducción por voz, de forma que el usuario pueda escuchar el contenido generado. Además, la aplicación desplaza automáticamente la conversación hacia el último mensaje cuando se añade una nueva respuesta.
 
 El diálogo de configuración permite modificar idioma, tema visual, volumen, modo de fecha, fecha personalizada y modelo local de Ollama. El campo del modelo local queda deshabilitado cuando la aplicación se encuentra en modo \textit{cloud}, ya que en ese caso no afecta al modelo utilizado.
+
+Las pantallas finales de la interfaz se documentan con capturas reales en el Apéndice E, donde se muestran la ventana de inicio de sesión, la ventana principal, las consultas, el panel de preguntas habituales, la selección de asignaturas, el historial y la configuración de la aplicación.
 
 \section{Diseño de la integración con Moodle}
 
@@ -134,7 +144,7 @@ Este diseño permite separar tres responsabilidades: decidir cómo procesar la c
 
 La Figura~\ref{fig:diagrama_actividad_flujo_principal} representa el flujo principal de uso de Chatbot UBU. El proceso comienza cuando el usuario abre la aplicación e introduce la URL de Moodle, el usuario y la contraseña. Si la autenticación es correcta, se abre la ventana principal y se cargan los cursos y preferencias locales.
 
-\imagen{diagrama_actividad_flujo_principal}{Diagrama de actividad del flujo principal de Chatbot UBU}{0.72}
+\imagen{diagrama_actividad_flujo_principal}{Diagrama de actividad del flujo principal de Chatbot UBU}{0.78}
 
 Después, el usuario puede seleccionar una o varias asignaturas como contexto o mantener una consulta general. La pregunta puede introducirse por texto o por voz. En el caso de la voz, la aplicación graba el audio, lo transcribe mediante Whisper y muestra la transcripción para revisión.
 

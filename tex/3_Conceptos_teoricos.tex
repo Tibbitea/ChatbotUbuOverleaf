@@ -1,6 +1,6 @@
 \capitulo{3}{Conceptos teóricos}
 
-Este capítulo presenta los conceptos teóricos necesarios para comprender el desarrollo del proyecto. En primer lugar, se introducen los sistemas de gestión del aprendizaje y Moodle como plataforma educativa. A continuación, se describen los servicios web y la API REST utilizados para permitir la comunicación entre Moodle y aplicaciones externas. Finalmente, se explican los modelos de lenguaje de gran tamaño, el papel de Ollama en la aplicación y los conceptos relacionados con los asistentes conversacionales y por voz.
+Este capítulo presenta los conceptos teóricos necesarios para comprender el desarrollo del proyecto. En primer lugar, se introducen los sistemas de gestión del aprendizaje y Moodle como plataforma educativa. A continuación, se describen los servicios web y la API REST utilizados para permitir la comunicación entre Moodle y aplicaciones externas. Finalmente, se explican los modelos de lenguaje de gran tamaño y los conceptos relacionados con los asistentes conversacionales y por voz.
 
 \section{Sistemas de gestión del aprendizaje}
 
@@ -32,32 +32,24 @@ El uso de servicios web también permite que la aplicación funcione como una he
 
 Un modelo de lenguaje de gran tamaño, conocido habitualmente como \textit{Large Language Model} (LLM), es un sistema de inteligencia artificial entrenado para procesar y generar texto en lenguaje natural. Estos modelos pueden recibir una entrada textual, interpretarla y generar una respuesta coherente en función del contexto proporcionado.
 
-En los últimos años, los modelos de lenguaje se han aplicado a sistemas de asistencia académica y a herramientas de consulta de información universitaria. Algunos trabajos recientes proponen asistentes conversacionales para recursos universitarios, sistemas de tutoría integrados con Moodle o asistentes virtuales orientados al apoyo docente, lo que muestra el interés de este tipo de tecnologías en contextos educativos \cite{barkplug,ai_teaching_learning_moodle,unimib_assistant,vtabot,jill_watson_chatgpt}.
+En los últimos años, los modelos de lenguaje se han aplicado a sistemas de asistencia académica y a herramientas de consulta de información universitaria. Algunos trabajos recientes proponen asistentes conversacionales para recursos universitarios, sistemas de tutoría integrados con Moodle o asistentes virtuales orientados al apoyo docente, lo que muestra el interés de este tipo de tecnologías en contextos educativos \cite{barkplug,unimib_assistant,ai_teaching_learning_moodle,vtabot,jill_watson_chatgpt}.
 
 En Chatbot UBU, el modelo de lenguaje no se utiliza como fuente principal de información académica. La información académica procede de Moodle, mientras que el modelo se emplea para interpretar la consulta del usuario y redactar una respuesta clara a partir de los datos obtenidos. Esta separación es importante porque Moodle proporciona los datos y el modelo de lenguaje actúa como una capa de interpretación y presentación. De este modo, se evita tratar al modelo como una base de datos y se reduce el riesgo de generar respuestas no fundamentadas en la información real de la plataforma.
-
-\section{Ollama}
-
-Ollama es una herramienta que permite ejecutar y gestionar modelos de lenguaje desde el propio equipo del usuario o mediante modelos compatibles con servicios en la nube. Su documentación describe tanto el uso general de la herramienta como la comunicación mediante API y la disponibilidad de modelos, lo que facilita su integración en aplicaciones externas \cite{ollama_docs,ollama_api,ollama_models}.
-
-En este proyecto, Ollama se utiliza como intermediario entre Chatbot UBU y el modelo de lenguaje. La aplicación se comunica con Ollama mediante su API local, enviando las instrucciones del asistente, el mensaje del usuario y, cuando es necesario, el contexto obtenido desde Moodle \cite{ollama_api}. De esta forma, la aplicación mantiene una estructura común para trabajar tanto con modelos locales como con modelos \textit{cloud} gestionados desde Ollama.
-
-El modo local permite utilizar un modelo instalado en el equipo del usuario. Para ello, el modelo debe estar previamente disponible en Ollama. Por ejemplo, si el usuario desea trabajar con un modelo local concreto, debe instalarlo o ejecutarlo antes desde Ollama y posteriormente seleccionarlo en la configuración de la aplicación. Esta decisión evita que Chatbot UBU tenga que gestionar directamente la descarga de modelos, que puede requerir tiempo, espacio en disco y control de errores adicionales \cite{ollama_docs,ollama_models}.
-
-El modo \textit{cloud} se plantea de forma diferente. En este caso, la aplicación sigue comunicándose con Ollama desde la máquina local, pero el acceso al modelo depende de que dicha máquina esté previamente vinculada. Este enfoque permite usar modelos remotos compatibles sin almacenar claves privadas dentro del código de la aplicación \cite{ollama_authentication}. Por tanto, Ollama proporciona una capa de abstracción que simplifica el cambio entre un modelo local y un modelo en la nube.
 
 \section{Asistentes conversacionales}
 
 Un asistente conversacional es un sistema que permite interactuar con una aplicación mediante lenguaje natural. A diferencia de una interfaz tradicional basada únicamente en menús o formularios, un asistente conversacional permite que el usuario formule preguntas de forma más cercana a como lo haría con otra persona.
 
-En el contexto académico, este tipo de asistentes puede facilitar el acceso a información repartida entre distintas fuentes o secciones de una plataforma educativa. Existen trabajos que exploran el uso de asistentes para recursos universitarios, sistemas de tutoría en Moodle o asistentes virtuales orientados al apoyo docente, lo que muestra el interés de aplicar modelos conversacionales en entornos educativos \cite{barkplug,ai_teaching_learning_moodle,chatai,jill_watson_chatgpt}.
+En el contexto académico, este tipo de asistentes puede facilitar el acceso a información repartida entre distintas fuentes o secciones de una plataforma educativa. Existen trabajos que exploran el uso de asistentes para recursos universitarios, sistemas de tutoría en Moodle o asistentes virtuales orientados al apoyo docente, lo que muestra el interés de aplicar modelos conversacionales en entornos educativos \cite{barkplug,unimib_assistant,ai_teaching_learning_moodle,vtabot,jill_watson_chatgpt,chatai}.
 
 En este proyecto, el asistente conversacional permite consultar información académica disponible en Moodle. El usuario puede preguntar por sus cursos, tareas, cuestionarios, contenidos o eventos del calendario sin tener que navegar manualmente por diferentes secciones de la plataforma. La diferencia principal respecto a un \textit{chatbot} basado únicamente en reglas es que el modelo de lenguaje permite generar respuestas más flexibles y naturales, siempre que se acompañe de una fuente de datos fiable como Moodle.
 
 \section{Asistentes por voz}
 
-Los asistentes por voz permiten interactuar con una aplicación mediante habla en lugar de utilizar únicamente texto. Para ello suelen combinar dos procesos: reconocimiento automático del habla y generación o reproducción de una respuesta oral.
+Los asistentes por voz permiten interactuar con una aplicación mediante habla en lugar de utilizar únicamente texto. Para ello suelen combinar dos procesos principales: reconocimiento automático del habla y síntesis de voz.
 
-El reconocimiento automático del habla convierte una señal de audio en texto. En este proyecto, este proceso permite que el usuario formule una pregunta hablando. La transcripción obtenida se muestra en el campo de entrada para que pueda revisarse antes de enviar la consulta. Para esta funcionalidad se utiliza Whisper, un sistema de reconocimiento automático del habla desarrollado para transcribir audio a texto \cite{whisper}.
+El reconocimiento automático del habla, conocido como \textit{Speech-to-Text} (STT), consiste en convertir una señal de audio en texto. Este proceso permite que una aplicación reciba una pregunta hablada y la transforme en una entrada textual que pueda ser procesada posteriormente.
 
-La reproducción de respuestas permite que el usuario escuche el contenido generado por el asistente. Esta funcionalidad puede mejorar la comodidad de uso y favorecer una interacción más natural, especialmente cuando el usuario prefiere escuchar la respuesta en lugar de leerla. En el proyecto, la voz se plantea como un complemento a la interacción por texto: el usuario puede escribir, hablar, revisar la transcripción o escuchar una respuesta, manteniendo siempre el control sobre la consulta enviada. Esta decisión evita que una transcripción incorrecta se envíe automáticamente al asistente.
+La síntesis de voz, conocida como \textit{Text-to-Speech} (TTS), realiza el proceso inverso: convierte una respuesta textual en audio. Esta funcionalidad permite que el usuario escuche el contenido generado por el asistente, mejorando la comodidad de uso y acercando la interacción al comportamiento de un asistente virtual.
+
+En este proyecto, la voz se plantea como un complemento a la interacción por texto. El usuario puede escribir, hablar, revisar una transcripción o escuchar una respuesta, manteniendo siempre el control sobre la consulta enviada.

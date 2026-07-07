@@ -12,7 +12,7 @@ Sin embargo, el enfoque de Chatbot UBU se orientó hacia una aplicación de escr
 
 Un asistente conversacional puede ayudar a reducir esa navegación, pero para que sea realmente útil no basta con generar texto. Es necesario conectarse a Moodle, obtener información real, preparar esos datos y presentarlos de forma comprensible.
 
-A partir de este contexto, el proyecto evolucionó desde una idea inicial de asistente académico hacia una aplicación modular. Esta evolución supuso un cambio tecnológico importante, ya que el sistema pasó a organizarse alrededor de una interfaz de escritorio en Python, una integración con Moodle mediante servicios web REST, un cliente de inteligencia artificial basado en Ollama y servicios auxiliares para voz, persistencia, configuración y empaquetado \cite{python312,moodle_webservices,ollama_docs}.
+A partir de este contexto, el proyecto evolucionó desde una idea inicial de asistente académico hacia una aplicación modular. Esta evolución supuso un cambio tecnológico importante, ya que el sistema pasó a organizarse alrededor de una interfaz de escritorio en Python, una integración con Moodle mediante servicios web REST, un cliente de inteligencia artificial basado en Ollama y servicios auxiliares para voz, persistencia, configuración y empaquetado \cite{moodle_webservices,python312,ollama_docs}.
 
 \section{Decisión de desarrollar una aplicación externa}
 
@@ -32,7 +32,7 @@ Esta separación evita tratar al modelo de lenguaje como si fuera una base de da
 
 Esta decisión fue importante porque reduce el riesgo de respuestas inventadas. El modelo puede ayudar a redactar mejor, resumir o estructurar la información, pero la información académica debe proceder de Moodle siempre que la consulta lo requiera.
 
-Este enfoque es coherente con otros trabajos que integran asistentes conversacionales con fuentes de información académica, donde el modelo se utiliza para mejorar la interacción, pero no como única fuente de conocimiento \cite{barkplug,ai_teaching_learning_moodle,unimib_assistant}.
+Este enfoque es coherente con otros trabajos que integran asistentes conversacionales con fuentes de información académica, donde el modelo se utiliza para mejorar la interacción, pero no como única fuente de conocimiento \cite{barkplug,unimib_assistant,ai_teaching_learning_moodle}.
 
 \section{Arquitectura modular}
 
@@ -88,7 +88,7 @@ También se incorporó la reproducción de respuestas mediante audio. Cada respu
 
 \section{Persistencia local e historial de conversaciones}
 
-La persistencia local se resolvió mediante archivos JSON. Este formato permite guardar información estructurada de forma sencilla y legible desde Python \cite{json,python312}.
+La persistencia local se resolvió mediante archivos JSON. Este formato permite guardar información estructurada de forma sencilla y legible desde Python \cite{python312,json}.
 
 La aplicación guarda conversaciones, preferencias de usuario, idioma, tema visual, volumen, configuración de fecha, colores asociados a asignaturas y modelo local configurado. Esta información permite conservar el estado de la aplicación entre sesiones y mejorar la experiencia de uso.
 
