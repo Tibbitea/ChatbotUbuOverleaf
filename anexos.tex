@@ -1,4 +1,4 @@
-\documentclass[a4paper,12pt,twoside,openany]{memoir}
+\documentclass[a4paper,12pt,oneside,openany]{memoir}
 
 \usepackage[spanish,es-tabla]{babel}
 \selectlanguage{spanish}
@@ -14,11 +14,13 @@
 \usepackage{xtab}
 \usepackage{multirow}
 \usepackage{tabularx}
+\usepackage{longtable}
 \usepackage{float}
 \usepackage{enumitem}
 \usepackage{xparse}
 \usepackage{xltabular}
 \usepackage{csquotes}
+
 
 \PassOptionsToPackage{hyphens}{url}
 \usepackage[colorlinks=true]{hyperref}
@@ -116,7 +118,7 @@
 \begin{center}
 {\noindent\LARGE Presentado por \@author{}\\ en Universidad de Burgos --- \@date{}\\ Tutor: \@tutor{}\\}
 \end{center}
-\null\cleardoublepage}
+\clearpage}
 \makeatother
 
 \title{Chatbot UBU: asistente académico para consultas sobre Moodle\\[0.5cm]Anexos}

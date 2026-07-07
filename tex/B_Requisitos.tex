@@ -25,45 +25,91 @@ GitHub se ha utilizado durante el desarrollo como plataforma de control de versi
 \section{Requisitos funcionales}
 
 Los requisitos funcionales describen las acciones principales que debe poder realizar el sistema.
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.88}
+\setlength{\LTleft}{0pt}
+\setlength{\LTright}{0pt}
 
-\begin{table}[H]
-\centering
-\begin{tabularx}{\textwidth}{p{0.12\textwidth}X p{0.16\textwidth}}
+\begin{longtable}{@{}p{0.07\textwidth}p{0.74\textwidth}p{0.12\textwidth}@{}}
+\caption{Requisitos funcionales}
+\label{tab:requisitos-funcionales}\\
+
 \toprule
 \textbf{ID} & \textbf{Descripción} & \textbf{Prioridad} \\
 \midrule
-RF1 & Permitir el inicio de sesión en una instancia Moodle mediante URL, usuario y contraseña. & Alta \\
-RF2 & Obtener información del usuario autenticado en Moodle. & Media \\
-RF3 & Consultar los cursos o asignaturas disponibles para el usuario conectado. & Alta \\
-RF4 & Permitir seleccionar una o varias asignaturas para contextualizar las consultas posteriores. & Alta \\
-RF5 & Permitir quitar una asignatura seleccionada o eliminar todos los filtros de asignatura para volver a un contexto general. & Media \\
-RF6 & Consultar contenidos y recursos disponibles en una o varias asignaturas. & Media \\
-RF7 & Consultar tareas disponibles o pendientes asociadas a los cursos del usuario. & Alta \\
-RF8 & Consultar cuestionarios asociados a los cursos del usuario. & Media \\
-RF9 & Consultar eventos del calendario académico. & Media \\
-RF10 & Generar respuestas en lenguaje natural basadas en información obtenida desde Moodle. & Alta \\
-RF11 & Permitir introducir consultas mediante texto. & Alta \\
-RF12 & Permitir introducir consultas mediante voz, transcribiendo el audio antes de enviar la pregunta. & Alta \\
-RF13 & Permitir revisar la transcripción de voz antes de enviar la consulta. & Media \\
-RF14 & Permitir reproducir mediante audio las respuestas del asistente. & Media \\
-RF15 & Permitir detener la reproducción de audio de una respuesta. & Media \\
-RF16 & Guardar localmente el historial de conversaciones del usuario. & Alta \\
-RF17 & Permitir cargar conversaciones recientes desde el historial local. & Media \\
-RF18 & Permitir fijar y eliminar conversaciones recientes. & Media \\
-RF19 & Permitir configurar preferencias de usuario, como idioma, tema visual, volumen, modo de fecha y fecha personalizada. & Media \\
-RF20 & Permitir asociar colores a las asignaturas para facilitar su identificación visual. & Baja \\
-RF21 & Permitir cambiar entre modo de inteligencia artificial local y modo \textit{cloud} mediante Ollama. & Media \\
-RF22 & Permitir configurar el modelo local de Ollama desde la interfaz cuando esté activo el modo local. & Media \\
-RF23 & Mostrar el modelo de inteligencia artificial activo en la barra superior de la aplicación. & Baja \\
-RF24 & Mostrar preguntas habituales o sugeridas para facilitar el inicio de una consulta. & Baja \\
-RF25 & Permitir buscar o filtrar asignaturas dentro del panel lateral. & Baja \\
-RF26 & Mantener la interfaz adaptada al tamaño de la ventana mediante panel lateral redimensionable y zonas con desplazamiento. & Media \\
-RF27 & Mostrar mensajes de error comprensibles ante problemas de conexión, autenticación, audio, configuración o comunicación con servicios externos. & Alta \\
+\endfirsthead
+
+\toprule
+\textbf{ID} & \textbf{Descripción} & \textbf{Prioridad} \\
+\midrule
+\endhead
+
+\midrule
+\multicolumn{3}{r}{Continúa en la página siguiente} \\
+\endfoot
+
 \bottomrule
-\end{tabularx}
-\caption{Requisitos funcionales}
-\label{tabla:requisitos_funcionales}
-\end{table}
+\endlastfoot
+
+RF1 & Permitir el inicio de sesión en una instancia Moodle mediante URL, usuario y contraseña. & Alta \\
+
+RF2 & Obtener información del usuario autenticado en Moodle. & Media \\
+
+RF3 & Consultar los cursos o asignaturas disponibles para el usuario conectado. & Alta \\
+
+RF4 & Permitir seleccionar una o varias asignaturas para contextualizar las consultas posteriores. & Alta \\
+
+RF5 & Permitir quitar una asignatura seleccionada o eliminar todos los filtros de asignatura para volver a un contexto general. & Media \\
+
+RF6 & Consultar contenidos y recursos disponibles en una o varias asignaturas. & Media \\
+
+RF7 & Consultar tareas disponibles o pendientes asociadas a los cursos del usuario. & Alta \\
+
+RF8 & Consultar cuestionarios asociados a los cursos del usuario. & Media \\
+
+RF9 & Consultar eventos del calendario académico. & Media \\
+
+RF10 & Generar respuestas en lenguaje natural basadas en información obtenida desde Moodle. & Alta \\
+
+RF11 & Permitir introducir consultas mediante texto. & Alta \\
+
+RF12 & Permitir introducir consultas mediante voz, transcribiendo el audio antes de enviar la pregunta. & Alta \\
+
+RF13 & Permitir revisar la transcripción de voz antes de enviar la consulta. & Media \\
+
+RF14 & Permitir reproducir mediante audio las respuestas del asistente. & Media \\
+
+RF15 & Permitir detener la reproducción de audio de una respuesta. & Media \\
+
+RF16 & Guardar localmente el historial de conversaciones del usuario. & Alta \\
+
+RF17 & Permitir cargar conversaciones recientes desde el historial local. & Media \\
+
+RF18 & Permitir fijar y eliminar conversaciones recientes. & Media \\
+
+RF19 & Permitir configurar preferencias de usuario, como idioma, tema visual, volumen, modo de fecha y fecha personalizada. & Media \\
+
+RF20 & Permitir asociar colores a las asignaturas para facilitar su identificación visual. & Baja \\
+
+RF21 & Permitir cambiar entre modo de inteligencia artificial local y modo \textit{cloud} mediante Ollama. & Media \\
+
+RF22 & Permitir configurar el modelo local de Ollama desde la interfaz cuando esté activo el modo local. & Media \\
+
+RF23 & Mostrar el modelo de inteligencia artificial activo en la barra superior de la aplicación. & Baja \\
+
+RF24 & Mostrar preguntas habituales o sugeridas para facilitar el inicio de una consulta. & Baja \\
+
+RF25 & Permitir buscar o filtrar asignaturas dentro del panel lateral. & Baja \\
+
+RF26 & Mantener la interfaz adaptada al tamaño de la ventana mediante panel lateral redimensionable y zonas con desplazamiento. & Media \\
+
+RF27 & Mostrar mensajes de error comprensibles ante problemas de conexión, autenticación, audio, configuración o comunicación con servicios externos. & Alta \\
+
+\end{longtable}
+
+\endgroup
 
 \section{Requisitos no funcionales}
 

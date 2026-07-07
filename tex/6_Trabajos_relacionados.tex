@@ -107,12 +107,18 @@ Este proyecto sirvió como referencia para comprender mejor el uso de servicios 
 La Tabla~\ref{tab:comparativa-trabajos-relacionados} resume las principales diferencias entre los trabajos analizados y Chatbot UBU.
 
 \begin{table}[H]
+\begingroup
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{0.86}
+
+\begin{table}[H]
 \centering
-\small
-\begin{tabularx}{\textwidth}{p{2.8cm} p{3cm} X p{1.8cm}}
+\begin{tabularx}{\textwidth}{p{2.4cm} p{2.5cm} X p{1.5cm}}
 \toprule
 \textbf{Solución} & \textbf{Enfoque} & \textbf{Diferencia principal con Chatbot UBU} & \textbf{Referencia} \\
 \midrule
+
 Moodle App & Aplicación móvil oficial de Moodle. & Mantiene una navegación tradicional por menús, sin interacción conversacional como elemento principal. & \cite{moodle_app,moodle_app_features} \\
 
 AI Chat Block & \textit{Plugin} de \textit{chatbot} integrado en Moodle. & Requiere instalación dentro de Moodle, mientras que Chatbot UBU funciona como aplicación externa. & \cite{ai_chat_block} \\
@@ -129,15 +135,19 @@ Jill Watson & Asistente docente virtual. & Responde dudas sobre contenidos de cu
 
 VTA-bot & Asistente para una asignatura concreta. & Está limitado a un curso de programación; Chatbot UBU es transversal a varios cursos Moodle. & \cite{vtabot} \\
 
-UBUVoiceAssistant & Aplicación externa de escritorio con voz. & Usa Mycroft para interactuar con Moodle mediante voz o texto; Chatbot UBU incorpora modelos de lenguaje, Whisper, Ollama y una interfaz renovada. & \cite{ubu_voice_assistant} \\
+UBUVoice Assistant & Aplicación externa de escritorio con voz. & Usa Mycroft para interactuar con Moodle mediante voz o texto; Chatbot UBU incorpora modelos de lenguaje, Whisper, Ollama y una interfaz renovada. & \cite{ubu_voice_assistant} \\
 
 UBUMonitor & Aplicación externa basada en servicios web Moodle. & Trabaja con servicios web de Moodle para monitorización; Chatbot UBU usa servicios web para una experiencia conversacional. & \cite{ubumonitor_wsfunctions} \\
 
 Chatbot UBU & Aplicación externa de escritorio con IA y voz. & Combina Moodle REST, lenguaje natural, voz, historial local, configuración, selección de asignaturas y modo local/\textit{cloud}. & Proyecto propio \\
+
 \bottomrule
 \end{tabularx}
 \caption{Comparativa entre trabajos relacionados y Chatbot UBU}
 \label{tab:comparativa-trabajos-relacionados}
+\end{table}
+
+\endgroup
 \end{table}
 
 \section{Conclusiones de la comparación}
